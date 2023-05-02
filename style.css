@@ -1,0 +1,24 @@
+h1 {
+  text-align: center;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+}
+
+.team {
+  text-align: center;
+}
+
+.score {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.bid, .bags {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
