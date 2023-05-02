@@ -4,6 +4,8 @@ let team2Score = 0;
 let team2Bid = 0;
 let team1Bags = 0;
 let team2Bags = 0;
+let team1Books = 0;
+let team2Books = 0;
 
 // var x = document.getElementById("myNumber");
 
@@ -49,27 +51,75 @@ function addBid(team, points) {
   }
 }
 
+function addBook(team, points) {
+  if (team === 1) {
+    team1Books += points;
+    if (team1Books < 0) {
+      team1Books = 0;
+    } else if (team1Books > 13) {
+      team1Books = 13;
+    } 
+    // if (team1Bid == 10) {
+    //   document.getElementById("wheels1").checked = true;
+    // } else {
+    //   document.getElementById("wheels1").checked = false;
+    // }
+    document.querySelector(".team:nth-of-type(1) .books").innerHTML = team1Books;
+  } else if (team === 2) {
+    team2Books += points;
+    if (team2Books < 0) {
+      team2Books = 0;
+    } else if (team2Books > 13) {
+      team2Books = 13;
+    } 
+    document.querySelector(".team:nth-of-type(2) .books").innerHTML = team2Books;
+  }
+}
+
+function calcScore(team) {
+  var myBags = 0;
+  if (team === 1) {
+    if (team1Books >= team1Bid) {
+      myBags = team1Books - team1Bid;
+      addScore(1);
+      addBag(1,myBags);
+    } else {
+      subScore(1);
+    }
+  } else {
+    if (team2Books >= team2Bid) {
+      myBags = team2Books - team2Bid;
+      addScore(2);
+      addBag(2,myBags);
+    } else {
+      subScore(2);
+    }
+  }
+}
+
+function addBags(team) {
+
+}
+
 function addBag(team, points) {
   if (team === 1) {
-    if (team1Bags <= 0 && points < 0) {
-      team1Bags = 0;
-      points = 0;
-    }
+    // if (team1Bags <= 0 && points < 0) {
+    //   team1Bags = 0;
+    //   points = 0;
+    // }
 
     team1Bags += points;
     team1Score += points;
     if (team1Bags >= 10) {
       team1Bags -= 10;
       team1Score -= 100;
-      // document.querySelector(".team:nth-of-type(1) .score").innerHTML = team1Score;
-      // document.querySelector(".team:nth-of-type(1) .bags").innerHTML = team1Bags;
     }
     document.querySelector(".team:nth-of-type(1) .score").innerHTML = team1Score;
     document.querySelector(".team:nth-of-type(1) .bags").innerHTML = team1Bags;
   } else if (team === 2) {
-    if (team2Bags <= 0 && points < 0) {
-      team2Bags = 0;
-      }
+    // if (team2Bags <= 0 && points < 0) {
+    //   team2Bags = 0;
+    //   }
 
     team2Bags += points;
     team2Score += points;
@@ -96,7 +146,6 @@ function addScore(team) {
     // }
     doubleBid(1);
     team1Score += team1Bid * 10;
-    // team1Bid = 0;
     document.querySelector(".team:nth-of-type(1) .score").innerHTML = team1Score;
     document.querySelector(".team:nth-of-type(1) .bid").innerHTML = 0;
   } else if (team === 2) {
@@ -135,11 +184,13 @@ function resetHand(team) {
     document.getElementById("blind1").checked = false;
     document.getElementById("wheels1").checked = false;
     document.querySelector(".team:nth-of-type(1) .bid").innerHTML = 0;
+    document.querySelector(".team:nth-of-type(1) .books").innerHTML = 0;
   } else {
     team2Bid = 0;
     document.getElementById("blind2").checked = false;
     document.getElementById("wheels2").checked = false;
     document.querySelector(".team:nth-of-type(2) .bid").innerHTML = 0;
+    document.querySelector(".team:nth-of-type(2) .books").innerHTML = 0;
   }
 }
 
@@ -158,5 +209,15 @@ function doubleBid(team) {
     team1Bid *= 2;
   } else if (team == 2 && (blind2 || wheels2)) {
     team2Bid *= 2;
+  }
+}
+
+function lockBid(team) {
+  if (team === 1) {
+    team1Books = team1Bid;
+    document.querySelector(".team:nth-of-type(1) .books").innerHTML = team1Books;
+  } else {
+    team2Books = team2Bid;
+    document.querySelector(".team:nth-of-type(2) .books").innerHTML = team2Books;
   }
 }
