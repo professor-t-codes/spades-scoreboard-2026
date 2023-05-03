@@ -198,7 +198,6 @@ function lockAllButtons(team) {
     document.getElementById(`bookMinus${team}`).disabled = true;
     document.getElementById(`score${team}`).disabled = true;
     document.getElementById(`checks${team}`).hidden = true;
-    // document.getElementById(`blind${team}`).disabled = true;
   // }
 }
 

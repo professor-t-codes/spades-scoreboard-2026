@@ -19,14 +19,16 @@
         Bid: <div class="bid">0</div>
         Books: <div class="books">0</div>
         Bags: <div class="bags">0</div>
-        <button id="bidPlus1" onclick="addBid(1,1)">Bid +1</button>
-        <button id="bidMinus1" onclick="addBid(1,-1)">Bid -1</button>
-        <button id="lockBid1" onclick="lockBid(1)" disabled>Lock Bid</button>
-        <br />
-        <button id="bookPlus1" onclick="addBook(1,1)" disabled>Book +1</button>
-        <button id="bookMinus1" onclick="addBook(1,-1)" disabled>Book -1</button>
-        <button id="score1" onclick="calcScore(1)" disabled>Score</button>
-        <br />
+        <div id="bidSection1">
+          <button id="bidPlus1" onclick="addBid(1,1)">Bid +1</button>
+          <button id="bidMinus1" onclick="addBid(1,-1)">Bid -1</button>
+          <button id="lockBid1" onclick="lockBid(1)" disabled>Lock Bid</button>
+        </div>
+        <div id="bookSection1">
+          <button id="bookPlus1" onclick="addBook(1,1)" disabled>Book +1</button>
+          <button id="bookMinus1" onclick="addBook(1,-1)" disabled>Book -1</button>
+          <button id="score1" onclick="calcScore(1)" disabled>Score</button>
+        </div>
         <div id="checks1">
           <input type="checkbox" id="blind1" name="blind1" value="blind1">
           <label for="blind1">Blind</label>
@@ -41,14 +43,16 @@
         Bid: <div class="bid">0</div>
         Books: <div class="books">0</div>
         Bags: <div class="bags">0</div>
-        <button id="bidPlus2" onclick="addBid(2,1)">Bid +1</button>
-        <button id="bidMinus2" onclick="addBid(2,-1)">Bid -1</button>
-        <button id="lockBid2" onclick="lockBid(2)" disabled>Lock Bid</button>
-        <br />
-        <button id="bookPlus2" onclick="addBook(2,1)" disabled>Book +1</button>
-        <button id="bookMinus2" onclick="addBook(2,-1)" disabled>Book -1</button>
-        <button id="score2" onclick="calcScore(2)" disabled>Score</button>
-        <br />
+        <div id="bidSection2">
+          <button id="bidPlus2" onclick="addBid(2,1)">Bid +1</button>
+          <button id="bidMinus2" onclick="addBid(2,-1)">Bid -1</button>
+          <button id="lockBid2" onclick="lockBid(2)" disabled>Lock Bid</button>
+        </div>
+        <div id="bookSection2">
+          <button id="bookPlus2" onclick="addBook(2,1)" disabled>Book +1</button>
+          <button id="bookMinus2" onclick="addBook(2,-1)" disabled>Book -1</button>
+          <button id="score2" onclick="calcScore(2)" disabled>Score</button>
+        </div>
         <div id="checks2">
           <input type="checkbox" id="blind2" name="blind2" value="blind2">
           <label for="blind2">Blind</label>
