@@ -174,23 +174,20 @@ function toggleButtons(team) {
   document.getElementById(`blind${team}`).disabled = !status;
   document.getElementById(`bookPlus${team}`).disabled = status;
   document.getElementById(`bookMinus${team}`).disabled = status;
-  // document.getElementById(`score${team}`).disabled = status;
 
-  // let bidsLocked = 
-  // if (bids[1] + bids[2] == MAX_BOOKS ) {
-  //   document.getElementById(`score1`).disabled = false;
-  //   document.getElementById(`score2`).disabled = false;
-  // }
+  unlockScoreButtons();
 }
 
-// function unlockScoreButtons() {
-//   let bidsLocked = document.getElementById(`lockBid1`).disabled;
+function unlockScoreButtons() {
+  let locked1 = document.getElementById(`lockBid1`).disabled;
+  let locked2 = document.getElementById(`lockBid2`).disabled;
+  let bid13 = (bids[1] + bids[2] == 13);
 
-//   if (bids[1] + bids[2] == MAX_BOOKS ) {
-//     document.getElementById(`score1`).disabled = false;
-//     document.getElementById(`score2`).disabled = false;
-//   }
-// }
+  if (locked1 && locked2 && bid13) {
+    document.getElementById(`score1`).disabled = false;
+    document.getElementById(`score2`).disabled = false;
+  }
+}
 
 function lockAllButtons(team) {
   // for (let i = 1; i <= 2; i++) {
@@ -200,7 +197,8 @@ function lockAllButtons(team) {
     document.getElementById(`bookPlus${team}`).disabled = true;
     document.getElementById(`bookMinus${team}`).disabled = true;
     document.getElementById(`score${team}`).disabled = true;
-    document.getElementById(`blind${team}`).disabled = true;
+    document.getElementById(`checks${team}`).hidden = true;
+    // document.getElementById(`blind${team}`).disabled = true;
   // }
 }
 
