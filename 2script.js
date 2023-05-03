@@ -43,6 +43,7 @@ function calcScore(team) {
   }
   resetHand(team);
   toggleButtons(team);
+  document.getElementById(`lockBid${team}`).disabled = true;
 }
 
 function addScore(team, mult=1) {
@@ -102,6 +103,7 @@ function checkWheels(team) {
 function checkMaxMinBid(team) {
   if (bids[team] < MIN_BID) {
     bids[team] = MIN_BID;
+    document.getElementById(`lockBid${team}`).disabled = false;
   } else if (bids[team] > MAX_BID) {
     bids[team] = MAX_BID;
   } 
@@ -123,13 +125,13 @@ function calcBags(team) {
 
 // switch ability of bid and book buttons
 function toggleButtons(team) {
-  var bidPlus = document.getElementById(`bidPlus${team}`).disabled;
+  var status = document.getElementById(`bidPlus${team}`).disabled;
   
-  document.getElementById(`bidPlus${team}`).disabled = !bidPlus;
-  document.getElementById(`bidMinus${team}`).disabled = !bidPlus;
-  document.getElementById(`lockBid${team}`).disabled = !bidPlus;
-  document.getElementById(`blind${team}`).disabled = !bidPlus;
-  document.getElementById(`bookPlus${team}`).disabled = bidPlus;
-  document.getElementById(`bookMinus${team}`).disabled = bidPlus;
-  document.getElementById(`score${team}`).disabled = bidPlus;
+  document.getElementById(`bidPlus${team}`).disabled = !status;
+  document.getElementById(`bidMinus${team}`).disabled = !status;
+  document.getElementById(`lockBid${team}`).disabled = !status;
+  document.getElementById(`blind${team}`).disabled = !status;
+  document.getElementById(`bookPlus${team}`).disabled = status;
+  document.getElementById(`bookMinus${team}`).disabled = status;
+  document.getElementById(`score${team}`).disabled = status;
 }
