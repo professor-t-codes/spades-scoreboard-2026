@@ -42,6 +42,7 @@ function calcScore(team) {
     addScore(team, -1);
   }
   resetHand(team);
+  toggleButtons(team);
 }
 
 function addScore(team, mult=1) {
@@ -89,6 +90,8 @@ function doubleBid(team) {
 function lockBid(team) {
   books[team] = bids[team];
   document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[team];
+
+  toggleButtons(team);
 }
 
 function checkWheels(team) {
@@ -116,4 +119,17 @@ function calcBags(team) {
     bags[team] -= 10;
     scores[team] -= 100;
   }
+}
+
+// switch ability of bid and book buttons
+function toggleButtons(team) {
+  var bidPlus = document.getElementById(`bidPlus${team}`).disabled;
+  
+  document.getElementById(`bidPlus${team}`).disabled = !bidPlus;
+  document.getElementById(`bidMinus${team}`).disabled = !bidPlus;
+  document.getElementById(`lockBid${team}`).disabled = !bidPlus;
+  document.getElementById(`blind${team}`).disabled = !bidPlus;
+  document.getElementById(`bookPlus${team}`).disabled = bidPlus;
+  document.getElementById(`bookMinus${team}`).disabled = bidPlus;
+  document.getElementById(`score${team}`).disabled = bidPlus;
 }
