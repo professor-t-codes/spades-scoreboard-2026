@@ -21,7 +21,7 @@ function addBid(team, points) {
   bids[team] += points;
   checkMaxMinBid(team);
   checkWheels(team);
-  
+
   document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
 }
 
@@ -33,40 +33,32 @@ function addBook(team, points) {
 }
 
 function calcScore(team) {
-  var myBags = 0;
-
+  
   if (books[team] >= bids[team]) {
-    myBags = books[team] - bids[team];
+    let myBags = books[team] - bids[team];
     addScore(team);
-    addBag(team,myBags);
+    addBags(team,myBags);
   } else {
-    subScore(team);
+    addScore(team, -1);
   }
   resetHand(team);
 }
 
-function addBag(team, points) {
+function addScore(team, mult=1) {
+  doubleBid(team);
+  scores[team] += bids[team] * 10 * mult;
+
+  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
+  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
+}
+
+function addBags(team, points) {
   bags[team] += points;
   scores[team] += points;
-  calcBags(team)
+  calcBags(team);
 
   document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
   document.querySelector(`.team:nth-of-type(${team}) .bags`).innerHTML = bags[team];
-}
-
-function addScore(team) {
-  doubleBid(team);
-  scores[team] += bids[team] * 10;
-
-  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
-  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
-}
-
-function subScore(team) {
-  doubleBid(team);
-  scores[team] -= bids[team] * 10;
-  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
-  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
 }
 
 function resetHand(team) {
