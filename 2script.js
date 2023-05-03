@@ -20,39 +20,33 @@ let blinds = [false, false, false];
 let wheels = [false, false, false];
 
 function addBid(team, points) {
-  let num = team - 1;
-  num = team;
-  bids[num] += points;
+  bids[team] += points;
 
-  if (bids[num] < 4) {
-    bids[num] = 4;
-  } else if (bids[num] > 10) {
-    bids[num] = 10;
+  if (bids[team] < 4) {
+    bids[team] = 4;
+  } else if (bids[team] > 10) {
+    bids[team] = 10;
   } 
 
-  checkWheels();
-  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[num];
+  checkWheels(team);
+  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
 }
 
 function addBook(team, points) {
-  let num = team - 1;
-  num = team;
-  books[num] += points;
-  if (books[num] < 0) {
-    books[num] = 0;
-  } else if (books[num] > 13) {
-    books[num] = 13;
+  books[team] += points;
+  if (books[team] < 0) {
+    books[team] = 0;
+  } else if (books[team] > 13) {
+    books[team] = 13;
   } 
-  document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[num];
+  document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[team];
 }
 
 function calcScore(team) {
   var myBags = 0;
-  let num = team - 1;
-  num = team;
 
-  if (books[num] >= bids[num]) {
-    myBags = books[num] - bids[num];
+  if (books[team] >= bids[team]) {
+    myBags = books[team] - bids[team];
     addScore(team);
     addBag(team,myBags);
   } else {
@@ -62,49 +56,37 @@ function calcScore(team) {
 }
 
 function addBag(team, points) {
-  let num = team - 1;
-  num = team;
+  bags[team] += points;
+  scores[team] += points;
 
-  bags[num] += points;
-  scores[num] += points;
-
-  if (bags[num] >= 10) {
-    bags[num] -= 10;
-    scores[num] -= 100;
+  if (bags[team] >= 10) {
+    bags[team] -= 10;
+    scores[team] -= 100;
   }
 
-  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[num];
-  document.querySelector(`.team:nth-of-type(${team}) .bags`).innerHTML = bags[num];
+  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
+  document.querySelector(`.team:nth-of-type(${team}) .bags`).innerHTML = bags[team];
 }
 
 function addScore(team) {
-  let num = team - 1;
-  num = team;
-
   doubleBid(team);
-  scores[num] += bids[num] * 10;
-  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[num];
-  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[num];
+  scores[team] += bids[team] * 10;
+  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
+  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
 }
 
 function subScore(team) {
-  let num = team - 1;
-  num = team;
-
   doubleBid(team);
-  scores[num] -= bids[num] * 10;
-  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[num];
-  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[num];
+  scores[team] -= bids[team] * 10;
+  document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
+  document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
 }
 
 function resetHand(team) {
-  let num = team - 1;
-  num = team;
-
-  bids[num] = 0;
-  books[num] = 0;
-  blinds[num] = false;
-  wheels[num] = false;
+  bids[team] = 0;
+  books[team] = 0;
+  blinds[team] = false;
+  wheels[team] = false;
 
   document.getElementById(`blind${team}`).checked = false;
   document.getElementById(`wheels${team}`).checked = false;
@@ -118,31 +100,19 @@ function resetAllHands() {
 }
 
 function doubleBid(team) {
-  let num = team - 1;
-  num = team;
+  blinds[team] = document.getElementById(`blind${team}`).checked;
+  wheels[team] = document.getElementById(`wheels${team}`).checked;
 
-  for(let i = 1; i <= 2; i++) {
-    // blinds[i] = document.getElementById(`blind${i+1}`).checked;
-    // wheels[i] = document.getElementById(`wheels${i+1}`).checked;
-    blinds[i] = document.getElementById(`blind${i}`).checked;
-    wheels[i] = document.getElementById(`wheels${i}`).checked;
-  }
-
-  if (blinds[num] || wheels[num])
-    bids[num] *= 2;
+  if (blinds[team] || wheels[team])
+    bids[team] *= 2;
 }
 
 function lockBid(team) {
-  let num = team - 1;
-  num = team;
-  books[num] = bids[num];
-  document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[num];
+  books[team] = bids[team];
+  document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[team];
 }
 
-function checkWheels() {
-  for(let i = 1; i < 3; i++) {
-    wheels[i] = bids[i] === 10 ? true : false;
-    // document.getElementById(`wheels${i+1}`).checked = wheels[i];
-    document.getElementById(`wheels${i}`).checked = wheels[i];
-  }
+function checkWheels(team) {
+  wheels[team] = bids[team] === 10 ? true : false;
+  document.getElementById(`wheels${team}`).checked = wheels[team];
 }
