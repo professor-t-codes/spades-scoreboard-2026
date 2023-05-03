@@ -6,10 +6,14 @@
   </head>
   <body>
     <h1>Spades Scoreboard</h1>
-    <button id="assign" onclick="assignTeams()">Assign Teams</button>
+    <div id="start">
+      <input type="text" id="getTeam1" placeholder="Team 1"><br />
+      <input type="text" id="getTeam2" placeholder="Team 2"><br />
+      <button id="assign" onclick="assignTeams()">Assign Teams</button>
+    </div>
 
     <div class="scoreboard">
-      <div class="team">
+      <div class="team" id="team1" hidden>
         <h2 id="teamName1">Team 1</h2>
         <div class="score">0</div>
         Bid: <div class="bid">0</div>
@@ -29,7 +33,7 @@
         <label for="wheels1">Wheels</label><br>        
 
       </div>
-      <div class="team">
+      <div class="team" id="team2" hidden>
         <h2 id="teamName2">Team 2</h2>
         <div class="score">0</div>
         Bid: <div class="bid">0</div>

@@ -5,7 +5,7 @@ let bags = [0,0,0];
 let books = [0,0,0];
 let blinds = [false, false, false];
 let wheels = [false, false, false];
-let teamNames = ["", "Team Bui", "JQ Suited"];
+let teamNames = ["", "Team 1", "Team 2"];
 
 const MIN_BID = 4;
 const MAX_BID = 10;
@@ -136,10 +136,17 @@ function checkFinalScore(team) {
 }
 
 function assignTeams() {
-  // var name = document.getElementById("teamName1").textContent; // = "Hello";
+  if (document.getElementById("getTeam1").value != "")
+    teamNames[1] = document.getElementById("getTeam1").value;
+  if (document.getElementById("getTeam2").value != "")
+    teamNames[2] = document.getElementById("getTeam2").value;
+
   document.getElementById("teamName1").textContent = teamNames[1];
   document.getElementById("teamName2").textContent = teamNames[2];
-  document.getElementById(`assign`).hidden = true;
+
+  document.getElementById(`start`).hidden = true;
+  document.getElementById(`team1`).hidden = false;
+  document.getElementById(`team2`).hidden = false;
 }
 
 // switch ability of bid and book buttons
