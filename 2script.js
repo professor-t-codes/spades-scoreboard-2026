@@ -30,23 +30,38 @@ function addBook(team, points) {
   books[team] += points;
   checkMaxMinBooks(team);
 
+  let other = getOther(team);
+  books[other] = MAX_BOOKS - books[team];
+
+  document.getElementById(`score${team}`).disabled = false;
+  document.getElementById(`score${other}`).disabled = false;
+
   document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[team];
+  document.querySelector(`.team:nth-of-type(${other}) .books`).innerHTML = books[other];
 }
 
 function calcScore(team) {
-  
-  if (books[team] >= bids[team]) {
-    let myBags = books[team] - bids[team];
-    addScore(team);
-    addBags(team,myBags);
-  } else {
-    addScore(team, -1);
-  }
-  resetHand(team);
-  toggleButtons(team);
-  document.getElementById(`lockBid${team}`).disabled = true;
+  // if (bids[1] + bids[2] == MAX_BOOKS) {
+  //   document.getElementById(`score1`).disabled = false;
+  //   document.getElementById(`score2`).disabled = false;
+  // }
 
-  checkFinalScore(team);
+  for (team = 1; team <= 2; team++) {
+    if (books[team] >= bids[team]) {
+      let myBags = books[team] - bids[team];
+      addScore(team);
+      addBags(team,myBags);
+    } else {
+      addScore(team, -1);
+    }
+    resetHand(team);
+    toggleButtons(team);
+
+    document.getElementById(`lockBid${team}`).disabled = true;
+    document.getElementById(`score${team}`).disabled = true;
+  
+    checkFinalScore(team);
+  }
 }
 
 function addScore(team, mult=1) {
@@ -127,7 +142,7 @@ function calcBags(team) {
 }
 
 function checkFinalScore(team) {
-  let other = team === 1 ? 2 : 1;
+  let other = getOther(team);
   if (scores[team] > 500) {
     lockAllButtons(team);
   } else if (scores[other] > 500) {
@@ -159,8 +174,23 @@ function toggleButtons(team) {
   document.getElementById(`blind${team}`).disabled = !status;
   document.getElementById(`bookPlus${team}`).disabled = status;
   document.getElementById(`bookMinus${team}`).disabled = status;
-  document.getElementById(`score${team}`).disabled = status;
+  // document.getElementById(`score${team}`).disabled = status;
+
+  // let bidsLocked = 
+  // if (bids[1] + bids[2] == MAX_BOOKS ) {
+  //   document.getElementById(`score1`).disabled = false;
+  //   document.getElementById(`score2`).disabled = false;
+  // }
 }
+
+// function unlockScoreButtons() {
+//   let bidsLocked = document.getElementById(`lockBid1`).disabled;
+
+//   if (bids[1] + bids[2] == MAX_BOOKS ) {
+//     document.getElementById(`score1`).disabled = false;
+//     document.getElementById(`score2`).disabled = false;
+//   }
+// }
 
 function lockAllButtons(team) {
   // for (let i = 1; i <= 2; i++) {
@@ -172,4 +202,8 @@ function lockAllButtons(team) {
     document.getElementById(`score${team}`).disabled = true;
     document.getElementById(`blind${team}`).disabled = true;
   // }
+}
+
+function getOther(team) {
+  return team === 1 ? 2 : 1;
 }
