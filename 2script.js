@@ -1,16 +1,3 @@
-// let team1Score = 0;
-// let team1Bid = 0;
-// let team1Bags = 0;
-// let team1Books = 0;
-// let team2Score = 0;
-// let team2Bid = 0;
-// let team2Bags = 0;
-// let team2Books = 0;
-
-// let team1 = { score: 0, bid: 0, bags: 0, books: 0 };
-// let team2 = { score: 0, bid: 0, bags: 0, books: 0 };
-// let teams = [team1, team2];
-
 // Array[0] is dummy slot
 let scores = [0,0,0];
 let bids = [0,0,0];
@@ -19,26 +6,29 @@ let books = [0,0,0];
 let blinds = [false, false, false];
 let wheels = [false, false, false];
 
+const MIN_BID = 4;
+const MAX_BID = 10;
+const MIN_BOOKS = 0;
+const MAX_BOOKS = 13;
+
+// JavaScript objects, Array[0] is dummy slot
+// let team0 = { score: 0, bid: 0, bags: 0, books: 0 };
+// let team1 = { score: 0, bid: 0, bags: 0, books: 0 };
+// let team2 = { score: 0, bid: 0, bags: 0, books: 0 };
+// let teams = [team0, team1, team2];
+
 function addBid(team, points) {
   bids[team] += points;
-
-  if (bids[team] < 4) {
-    bids[team] = 4;
-  } else if (bids[team] > 10) {
-    bids[team] = 10;
-  } 
-
+  checkMaxMinBid(team);
   checkWheels(team);
+  
   document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
 }
 
 function addBook(team, points) {
   books[team] += points;
-  if (books[team] < 0) {
-    books[team] = 0;
-  } else if (books[team] > 13) {
-    books[team] = 13;
-  } 
+  checkMaxMinBooks(team);
+
   document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[team];
 }
 
@@ -58,11 +48,7 @@ function calcScore(team) {
 function addBag(team, points) {
   bags[team] += points;
   scores[team] += points;
-
-  if (bags[team] >= 10) {
-    bags[team] -= 10;
-    scores[team] -= 100;
-  }
+  calcBags(team)
 
   document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
   document.querySelector(`.team:nth-of-type(${team}) .bags`).innerHTML = bags[team];
@@ -71,6 +57,7 @@ function addBag(team, points) {
 function addScore(team) {
   doubleBid(team);
   scores[team] += bids[team] * 10;
+
   document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
   document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
 }
@@ -115,4 +102,26 @@ function lockBid(team) {
 function checkWheels(team) {
   wheels[team] = bids[team] === 10 ? true : false;
   document.getElementById(`wheels${team}`).checked = wheels[team];
+}
+
+function checkMaxMinBid(team) {
+  if (bids[team] < MIN_BID) {
+    bids[team] = MIN_BID;
+  } else if (bids[team] > MAX_BID) {
+    bids[team] = MAX_BID;
+  } 
+}
+function checkMaxMinBooks(team) {
+  if (books[team] < MIN_BOOKS) {
+    books[team] = MIN_BOOKS;
+  } else if (books[team] > MAX_BOOKS) {
+    books[team] = MAX_BOOKS;
+  } 
+}
+
+function calcBags(team) {
+  if (bags[team] >= 10) {
+    bags[team] -= 10;
+    scores[team] -= 100;
+  }
 }
