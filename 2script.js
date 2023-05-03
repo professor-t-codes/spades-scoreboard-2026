@@ -44,6 +44,8 @@ function calcScore(team) {
   resetHand(team);
   toggleButtons(team);
   document.getElementById(`lockBid${team}`).disabled = true;
+
+  checkFinalScore(team);
 }
 
 function addScore(team, mult=1) {
@@ -123,6 +125,15 @@ function calcBags(team) {
   }
 }
 
+function checkFinalScore(team) {
+  let other = team === 1 ? 2 : 1;
+  if (scores[team] > 500) {
+    lockAllButtons(team);
+  } else if (scores[other] > 500) {
+    lockAllButtons(team);
+  }
+}
+
 // switch ability of bid and book buttons
 function toggleButtons(team) {
   var status = document.getElementById(`bidPlus${team}`).disabled;
@@ -134,4 +145,16 @@ function toggleButtons(team) {
   document.getElementById(`bookPlus${team}`).disabled = status;
   document.getElementById(`bookMinus${team}`).disabled = status;
   document.getElementById(`score${team}`).disabled = status;
+}
+
+function lockAllButtons(team) {
+  // for (let i = 1; i <= 2; i++) {
+    document.getElementById(`bidPlus${team}`).disabled = true;
+    document.getElementById(`bidMinus${team}`).disabled = true;
+    document.getElementById(`lockBid${team}`).disabled = true;
+    document.getElementById(`bookPlus${team}`).disabled = true;
+    document.getElementById(`bookMinus${team}`).disabled = true;
+    document.getElementById(`score${team}`).disabled = true;
+    document.getElementById(`blind${team}`).disabled = true;
+  // }
 }
