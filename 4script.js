@@ -51,10 +51,10 @@ function addBid(team, points) {
 function addBook(team, points) {
   books[team] += points;
   checkMaxMinBooks(team);
-  unlockScoreButtons();
-
+  
   let other = getOther(team);
   books[other] = MAX_BOOKS - books[team];
+  unlockScoreButtons();
 
   // document.getElementById(`calcScore${team}`).disabled = false;
   // document.getElementById(`calcScore${other}`).disabled = false;
@@ -173,7 +173,7 @@ function checkMaxMinBooks(team) {
   } else if (books[team] > MAX_BOOKS) {
     books[team] = MAX_BOOKS;
   }
-  unlockScoreButtons();
+  // unlockScoreButtons();
 }
 
 function checkFinalScore(team) {
