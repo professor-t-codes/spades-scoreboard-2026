@@ -12,7 +12,7 @@ h1{
   margin: 40px 0px 20px;
 }
 
-#clockdiv{
+#countdown{
   font-family: sans-serif;
   color: #fff;
   display: inline-block;
@@ -21,14 +21,14 @@ h1{
   font-size: 30px;
 }
 
-#clockdiv > div{
+#countdown > div{
   padding: 10px;
   border-radius: 3px;
   background: #00BF96;
   display: inline-block;
 }
 
-#clockdiv div > span{
+#countdown div > span{
   padding: 15px;
   border-radius: 3px;
   background: #00816A;
