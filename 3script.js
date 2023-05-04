@@ -25,17 +25,17 @@ function startGame() {
 
   timeLimit = document.getElementById("timeLimit").value;
   winScore = document.getElementById("winScore").value;
+  
+  const deadline = new Date(Date.parse(new Date()) + timeLimit * 60 * 1000);
+  initializeClock('countdown', deadline);
 
   document.getElementById("teamName1").textContent = teamNames[1];
   document.getElementById("teamName2").textContent = teamNames[2];
 
   document.getElementById(`start`).hidden = true;
-  document.getElementById(`countdown`).hidden = true;
+  // document.getElementById(`countdown`).hidden = true;
   document.getElementById(`team1`).hidden = false;
   document.getElementById(`team2`).hidden = false;
-
-  const deadline = new Date(Date.parse(new Date()) + timeLimit * 60 * 1000);
-  initializeClock('countdown', deadline);
 }
 
 function addBid(team, points) {
@@ -61,11 +61,6 @@ function addBook(team, points) {
 }
 
 function calcScore(team) {
-  // if (bids[1] + bids[2] == MAX_BOOKS) {
-  //   document.getElementById(`score1`).disabled = false;
-  //   document.getElementById(`score2`).disabled = false;
-  // }
-
   for (team = 1; team <= 2; team++) {
     lastHands[team] = 0;
     if (books[team] >= bids[team]) {
