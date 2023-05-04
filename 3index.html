@@ -3,9 +3,11 @@
   <head>
     <title>Spades Scoreboard</title>
     <link rel="stylesheet" type="text/css" href="style.css">
-    <link rel="stylesheet" type="text/css" href="clock.css">
+    <link rel="stylesheet" type="text/css" href="3clock.css">
+    <script src="3script.js"></script>
   </head>
   <body>
+    <img src="WSOS_Banner.jpg" width="100%">
     <h1>World Series of Spades</h1>
     <div id="start">
       <input type="text" id="getTeam1" placeholder="Team 1"><br />
@@ -15,24 +17,30 @@
       <button id="assign" onclick="startGame()">Start Game</button>
     </div>
 
-    <div id="countdown" hidden>
-      <div>
-        <span class="minutes"></span>
-        <div class="smalltext">Minutes</div>
-      </div>
-      <div>
-        <span class="seconds"></span>
-        <div class="smalltext">Seconds</div>
-      </div>
-    </div>
-
     <div class="scoreboard">
       <div class="team" id="team1" hidden>
         <h2 id="teamName1">Team 1</h2>
         <div class="score">0</div>
-        Bid: <div class="bid">0</div>
-        Books: <div class="books">0</div>
-        Bags: <div class="bags">0</div>
+        <div class="numbers">
+          <table width="100%">
+            <tr>
+              <td colspan="3" width="100%">Last Hand</td>
+            </tr>
+            <tr>
+              <td colspan="3"><div class="lastHand">0</div></td>
+            </tr>
+            <tr>
+              <td width="30%">Bid</td>
+              <td width="40%">Books</td>
+              <td width="30%">Bags</td>
+            </tr>
+            <tr>
+              <td><div class="bid">0</div></td>
+              <td><div class="books">0</div></td>
+              <td><div class="bags">0</div></td>
+            </tr>
+          </table>
+        </div>
         <div id="bidSection1">
           <button id="bidPlus1" onclick="addBid(1,1)">Bid +1</button>
           <button id="bidMinus1" onclick="addBid(1,-1)">Bid -1</button>
@@ -51,12 +59,40 @@
         </div>
       </div>
 
+      <div id="countdown" hidden>
+        <div>
+          <span class="minutes"></span>
+          <div class="smalltext">Minutes</div>
+        </div>
+        <div>
+          <span class="seconds"></span>
+          <div class="smalltext">Seconds</div>
+        </div>
+      </div>
+
       <div class="team" id="team2" hidden>
         <h2 id="teamName2">Team 2</h2>
         <div class="score">0</div>
-        Bid: <div class="bid">0</div>
-        Books: <div class="books">0</div>
-        Bags: <div class="bags">0</div>
+        <div class="numbers">
+          <table width="100%">
+            <tr>
+              <td colspan="3" width="100%">Last Hand</td>
+            </tr>
+            <tr>
+              <td colspan="3"><div class="lastHand">0</div></td>
+            </tr>
+            <tr>
+              <td width="30%">Bid</td>
+              <td width="40%">Books</td>
+              <td width="30%">Bags</td>
+            </tr>
+            <tr>
+              <td><div class="bid">0</div></td>
+              <td><div class="books">0</div></td>
+              <td><div class="bags">0</div></td>
+            </tr>
+          </table>
+        </div>
         <div id="bidSection2">
           <button id="bidPlus2" onclick="addBid(2,1)">Bid +1</button>
           <button id="bidMinus2" onclick="addBid(2,-1)">Bid -1</button>
@@ -75,6 +111,5 @@
         </div>
       </div>
     </div>
-    <script src="3script.js"></script>
   </body>
 </html>

@@ -17,8 +17,12 @@ h1 {
   margin-bottom: 20px;
 }
 
-.bid, .bags, .books {
+.bid, .bags, .books, .lastHand {
   font-size: 24px;
   font-weight: bold;
   margin-bottom: 10px;
+}
+
+.hide, .hidden {
+  display: none;
 }
