@@ -10,11 +10,39 @@
     <img src="WSOS_Banner.jpg" width="100%">
     <h1>Roots Picnic Tournament</h1>
     <div id="start">
-      <input type="text" id="getTeam1" placeholder="Team 1"><br />
-      <input type="text" id="getTeam2" placeholder="Team 2"><br />
-      <input type="number" id="timeLimit" value="30" step="5" min="5" max="60"> minutes<br />
-      <input type="number" id="winScore" value="500" step="50" min="200" max="1000"> score<br />
-      <button id="assign" onclick="startGame()">Start Game</button>
+      <table align="center">
+        <tr>
+          <td colspan="2">
+            <input type="text" id="getTeam1" placeholder="Team 1"><br />
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="text" id="getTeam2" placeholder="Team 2"><br />
+          </td>
+        </tr>
+        <tr>
+          <td align="right">
+            Time Limit:
+          </td>
+          <td>
+            <input type="number" id="timeLimit" value="30" step="5" min="5" max="60"> minutes<br />
+          </td>
+        </tr>
+        <tr>
+          <td align="right">
+            Winning Score:
+          </td>
+          <td>
+            <input type="number" id="winScore" value="500" step="50" min="200" max="1000"> points<br />
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <button id="assign" onclick="startGame()">Start Game</button>
+          </td>
+        </tr>
+      </table>
     </div>
 
     <div class="scoreboard">
