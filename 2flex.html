@@ -5,7 +5,7 @@
     <!-- <link rel="stylesheet" type="text/css" href="style.css"> -->
     <!-- <link rel="stylesheet" type="text/css" href="4clock.css"> -->
     <link rel="stylesheet" type="text/css" href="2flex.css">
-    <script src="4script.js"></script>
+    <script src="5script.js"></script>
   </head>
   <body>
 
@@ -15,7 +15,10 @@
 <!----- BASKET US ---->
 <div class="container containerbasket">
 <!-- <div class="sgrlogo" style="background: url(https://www.live.flexyscore.net/logos/logofs.svg) no-repeat center;"></div> -->
-<div class="box boxtimer" id="timer">00:00</div>
+<!-- <div class="box boxtimer" id="timer">00:00</div> -->
+<div class="box boxtimer" id="timer">
+  <span class="minutes"></span>:<span class="seconds"></span>
+</div>
 <div class="box boxteams boxhometeam" id="team_1">Team Bui</div>
 <div class="box boxpoints boxhomepoints" id="points_1">338</div>
 <div class="box space">-</div>
@@ -40,6 +43,8 @@
 <!-- fine versione americana -->
       
 <!-- <div  class="separator"></div> -->
+<button id="assign" onclick="startGame()">Start Game</button>
+<button id="assign" onclick="clockSetup()">Clock Setup</button>
 
 </body>
 </html>
