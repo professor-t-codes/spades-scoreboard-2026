@@ -7,7 +7,8 @@
 --text: #fff;
 --textinverted: #eee;
 --bordercolors: #333;
---bkgimage: url(https://res.cloudinary.com/simonemanini/image/upload/v1640540568/Flexystyles/darkside_bsnwbe.jpg);
+/* --bkgimage: url(https://res.cloudinary.com/simonemanini/image/upload/v1640540568/Flexystyles/darkside_bsnwbe.jpg); */
+--bkgimage: url("red_background.png");
 --bkgdark: #eee;
 --bkgmedium: rgba(82,82,82,.5);
 --signalcolor: red;
