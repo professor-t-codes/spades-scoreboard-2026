@@ -5,19 +5,58 @@
     <!-- <link rel="stylesheet" type="text/css" href="style.css"> -->
     <!-- <link rel="stylesheet" type="text/css" href="4clock.css"> -->
     <link rel="stylesheet" type="text/css" href="2flex.css">
-    <script src="5script.js"></script>
+    <script src="2flex.js"></script>
   </head>
   <body>
-
     <img src="WSOS_Banner.jpg" width="100%">
 
 <div class="separator"><h1></h1></div>
+<p></p>
+<div id="start">
+  <table align="center">
+    <tr>
+      <td class="double">
+        <input type="text" id="getTeam1" placeholder="Team 1"><br />
+      </td>
+    </tr>
+    <tr>
+      <td class="double">
+        <input type="text" id="getTeam2" placeholder="Team 2"><br />
+      </td>
+    </tr>
+    <tr>
+      <td class="right">
+        Time Limit:
+      </td>
+      <td>
+        <input type="number" id="timeLimit" value="30" step="5" min="5" max="60"> minutes<br />
+      </td>
+    </tr>
+    <tr>
+      <td class="right">
+        Winning Score:
+      </td>
+      <td>
+        <input type="number" id="winScore" value="500" step="50" min="200" max="1000"> points<br />
+      </td>
+    </tr>
+    <tr>
+      <td class="double">
+        <button id="assign" onclick="startGame()">Start Game</button>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div class="separator"><h1></h1></div>
 <!----- BASKET US ---->
-<div class="container containerbasket">
+<div class="container containerbasket" id="scoreboard">
 <!-- <div class="sgrlogo" style="background: url(https://www.live.flexyscore.net/logos/logofs.svg) no-repeat center;"></div> -->
 <!-- <div class="box boxtimer" id="timer">00:00</div> -->
-<div class="box boxtimer" id="timer">
-  <span class="minutes"></span>:<span class="seconds"></span>
+<div class="box boxtimer" id="timer" >
+  <span class="minutes"></span>
+  <span class="colon"> </span>
+  <span class="seconds"></span>
 </div>
 <div class="box boxteams boxhometeam" id="team_1">Team Bui</div>
 <div class="box boxpoints boxhomepoints" id="points_1">338</div>
@@ -41,8 +80,8 @@
 <div class="box secondliners boxbonus boxhomebonus boxbonuson" id="bonus_1">WHEELS</div>
 <div class="box secondliners boxbonus boxawaybonus boxbonusoff" id="bonus_2">BLIND</div>
 <!-- fine versione americana -->
-      
 <!-- <div  class="separator"></div> -->
+</div>
 <button id="assign" onclick="startGame()">Start Game</button>
 <button id="assign" onclick="clockSetup()">Clock Setup</button>
 

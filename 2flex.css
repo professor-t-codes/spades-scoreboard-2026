@@ -8,7 +8,6 @@
 --textinverted: #eee;
 --bordercolors: #333;
 --bkgimage: url(https://res.cloudinary.com/simonemanini/image/upload/v1640540568/Flexystyles/darkside_bsnwbe.jpg);
-/* --bkgimage: url("red_background.png"); */
 --bkgdark: #eee;
 --bkgmedium: rgba(82,82,82,.5);
 --signalcolor: red;
@@ -25,8 +24,14 @@
 html, body {margin:0; padding:0;}
 em {font-style:normal;}
 .box, div {box-sizing: border-box; display:flex; align-items:center; height:100%;}
-.container {position:relative; box-sizing: border-box; height:auto; float:left; clear:both; width:auto; display:grid; column-gap: 1vw; background:var(--bkgimage); color:var(--text); border-left:solid 2vw var(--bordercolors); padding:.3vw; font-family: 'Rajdhani', sans-serif;
-transform:skew(var(--skew));}
+.container {
+  position:relative; box-sizing: border-box; height:auto;
+  float:left; clear:both; width:auto; display:grid;
+  column-gap: 1vw; background:var(--bkgimage); 
+  color:var(--text); border-left:solid 2vw var(--bordercolors); 
+  padding:.3vw; font-family: 'Rajdhani', sans-serif;
+  transform:skew(var(--skew));
+}
 
 .boxtimer {padding:var(--timerpadding); float:left; background:var(--bkgmedium);}
 .boxpoints {padding:var(--pointspadding); float:left;background:var(--bkgmedium); font-weight:bold;}
@@ -35,7 +40,18 @@ transform:skew(var(--skew));}
 .sgrlogo {background-size: contain !important;}
 
 /*------ BASKETBALL ------*/
-.containerbasket {float:left; width:auto; grid-template: auto / repeat(3, auto) calc(var(--pointswidth) + .5em) 1em auto; column-gap:0; font-size:7vw; }
+
+#scoreboard {
+  /* display: none; */
+  visibility: hidden;
+}
+
+.containerbasket {
+  float:left; width:auto;
+  grid-template: auto / repeat(3, auto) calc(var(--pointswidth) + .5em) 1em auto;
+  column-gap:0; font-size:7vw; 
+}
+
 .containerbasket .box {align-items: flex-start;}
 
 .containerbasket .boxpoints {border-right: solid .3vw rgba(255,255,255,0.3)}
@@ -61,7 +77,6 @@ transform:skew(var(--skew));}
 .containerbasket .boxhomebidEU {grid-column:1/4; grid-row:2/3;}
 .containerbasket .boxawaybidEU {grid-column:1/4; grid-row:4/5;}
 
-
 /* labels */
 .containerbasket .boxbags:before {content:"Bags:"; margin-right:.3em; font-weight:bold;}
 .containerbasket .boxbid:before {content:"Bid:"; margin-right:.3em;}
@@ -72,7 +87,6 @@ transform:skew(var(--skew));}
 .containerbasket .secondlinersEUoff {display:none;}
 .containerbasket .boxbonusoff {background:transparent !important; color:transparent;} 
 .containerbasket .secondlinersEUoff {display:none;}
-
 
 .containerbasket .sgrlogo {background-size: 80% !important;}
 .containerbasket .boxtimer {font-size:1.0em; min-width:var(--timerwidth); justify-content:center; align-items: center;}
@@ -89,13 +103,12 @@ transform:skew(var(--skew));}
 .containerbasket .boxmoment {align-items:center;}
 
 /*-- falli eu --*/
+/* 
 .containerbasket .boxbidEU {display:flex; flex-flow: row nowrap; justify-content:flex-start; gap:4%; padding:0; min-height:.5vw; max-width: 70%;}
 .containerbasket .EUbid {background:yellow; width: calc(80% / 5);}
 .containerbasket .EUbid:nth-child(5) {background: red;}
-
 .containerbasket .secondlinersEUoff {display:none;}
-
-
+ */
 
 /*---- body bkg --*/
 body {
@@ -104,6 +117,19 @@ body {
   /* background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.5) 35px, rgba(255,255,255,.5) 70px); */
   background-image: url("red_background.png");
 }
+
+table {
+  text-align: center;
+}
+
+table td .right {
+  text-align: right;
+}
+
+table td .double {
+  columns: 2;
+}
+
 .separator:nth-child(1) {width:100%;float:left; margin-top:10px; padding-left:3%; font-family:arial;}
 
 .separator {font-size: .6em; width:100%;float:left; margin-top:30px; padding-left:3%; font-family:arial;} 

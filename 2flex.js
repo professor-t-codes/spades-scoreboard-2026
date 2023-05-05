@@ -1,4 +1,8 @@
 // Array[0] is dummy slot
+let teamNames = ["", 
+  "Knuck If You Stuck",
+  "JQ Suited"
+];
 let scores = [0,0,0];
 let bids = [0,0,0];
 let bags = [0,0,0];
@@ -6,7 +10,6 @@ let books = [0,0,0];
 let lastHands = [0,0,0];
 let blinds = [false, false, false];
 let wheels = [false, false, false];
-let teamNames = ["", "Team 1", "Team 2"];
 let timeLimit = 30;
 let winScore = 500;
 
@@ -15,27 +18,33 @@ const MAX_BID = 10;
 const MIN_BOOKS = 0;
 const MAX_BOOKS = 13;
 
-function startGame() {
-  if (document.getElementById("getTeam1").value != "") {
-    teamNames[1] = document.getElementById("getTeam1").value;
-  }
-  if (document.getElementById("getTeam2").value != "") {
-    teamNames[2] = document.getElementById("getTeam2").value;
-  }
+// function startGame() {
+//   if (document.getElementById("getTeam1").value != "") {
+//     teamNames[1] = document.getElementById("getTeam1").value;
+//   }
+//   if (document.getElementById("getTeam2").value != "") {
+//     teamNames[2] = document.getElementById("getTeam2").value;
+//   }
 
-  timeLimit = document.getElementById("timeLimit").value;
-  winScore = document.getElementById("winScore").value;
+//   timeLimit = document.getElementById("timeLimit").value;
+//   winScore = document.getElementById("winScore").value;
   
-  const deadline = new Date(Date.parse(new Date()) + timeLimit * 60 * 1000);
-  initializeClock('countdown', deadline);
+//   const deadline = new Date(Date.parse(new Date()) + timeLimit * 60 * 1000);
+//   initializeClock('countdown', deadline);
 
-  document.getElementById(`teamName1`).textContent = teamNames[1];
-  document.getElementById(`teamName2`).textContent = teamNames[2];
+//   document.getElementById(`teamName1`).textContent = teamNames[1];
+//   document.getElementById(`teamName2`).textContent = teamNames[2];
 
-  document.getElementById(`start`).hidden = true;
-  // document.getElementById(`countdown`).hidden = true;
-  document.getElementById(`team1`).hidden = false;
-  document.getElementById(`team2`).hidden = false;
+//   document.getElementById(`start`).hidden = true;
+//   // document.getElementById(`countdown`).hidden = true;
+//   document.getElementById(`team1`).hidden = false;
+//   document.getElementById(`team2`).hidden = false;
+// }
+
+function startGame() {
+  document.getElementById(`team_1`).textContent = teamNames[1];
+  document.getElementById(`team_2`).textContent = teamNames[2];
+  document.getElementById("scoreboard").style.visibility = "visible";
 }
 
 function addBid(team, points) {
@@ -246,11 +255,13 @@ function clockSetup(minutes=30) {
 function initializeClock(id, endtime) {
   const clock = document.getElementById(id);
   const minutesSpan = clock.querySelector('.minutes');
+  const colonSpan = clock.querySelector('.colon');
   const secondsSpan = clock.querySelector('.seconds');
 
   function updateClock() {
     const t = getTimeRemaining(endtime);
     minutesSpan.innerHTML = ('0' + t.minutes).slice(-2);
+    colonSpan.innerHTML = `:`;
     secondsSpan.innerHTML = ('0' + t.seconds).slice(-2);
 
     if (t.total <= 0) {
