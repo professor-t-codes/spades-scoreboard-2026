@@ -7,18 +7,32 @@ h1 {
   justify-content: space-between;
 }
 
-.team {
+.team, .assign {
   text-align: center;
 }
 
 .score {
-  font-size: 48px;
+  font-size: 72px;
   font-weight: bold;
   margin-bottom: 20px;
 }
 
-.bid, .bags {
+.bid, .bags, .books, .lastHand {
   font-size: 24px;
   font-weight: bold;
   margin-bottom: 10px;
+}
+
+.lastHand {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.hide, .hidden {
+  display: none;
+}
+
+table {
+  align-content: center;
 }

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Spades Scoreboard</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="3clock.css">
+    <script src="4script.js"></script>
+  </head>
+  <body>
+    <img src="WSOS_Banner.jpg" width="100%">
+    <h1>Roots Picnic Tournament</h1>
+    <div id="start">
+      <table align="center">
+        <tr>
+          <td colspan="2">
+            <input type="text" id="getTeam1" placeholder="Team 1"><br />
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="text" id="getTeam2" placeholder="Team 2"><br />
+          </td>
+        </tr>
+        <tr>
+          <td align="right">
+            Time Limit:
+          </td>
+          <td>
+            <input type="number" id="timeLimit" value="30" step="5" min="5" max="60"> minutes<br />
+          </td>
+        </tr>
+        <tr>
+          <td align="right">
+            Winning Score:
+          </td>
+          <td>
+            <input type="number" id="winScore" value="500" step="50" min="200" max="1000"> points<br />
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <button id="assign" onclick="startGame()">Start Game</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="scoreboard">
+      <div class="team" id="team1" hidden>
+        <h2 id="teamName1">Team 1</h2>
+        <div class="score" id="score1">0</div>
+        <div>
+          <table width="100%">
+            <tr>
+              <td colspan="3" width="100%">Last Hand</td>
+            </tr>
+            <tr>
+              <td colspan="3"><div class="lastHand" id="lastHand1">0</div></td>
+            </tr>
+            <tr>
+              <td width="30%">Bid</td>
+              <td width="40%">Books</td>
+              <td width="30%">Bags</td>
+            </tr>
+            <tr>
+              <td><div class="bid" id="bid1">0</div></td>
+              <td><div class="books" id="books1">0</div></td>
+              <td><div class="bags" id="bags1">0</div></td>
+            </tr>
+          </table>
+        </div>
+        <div id="bidSection1">
+          <p>
+            <button id="bidPlus1" onclick="addBid(1,1)">Bid +1</button>
+            <button id="bidMinus1" onclick="addBid(1,-1)">Bid -1</button>
+            <button id="lockBid1" onclick="lockBid(1)" disabled>Lock Bid</button>
+          </p>
+        </div>
+        <div id="bookSection1">
+          <p>
+            <button id="bookPlus1" onclick="addBook(1,1)" disabled>Book +1</button>
+            <button id="bookMinus1" onclick="addBook(1,-1)" disabled>Book -1</button>
+            <button id="calcScore1" onclick="calcScore(1)" disabled>Score</button>
+          </p>
+        </div>
+        <div id="checks1">
+          <input type="checkbox" id="blind1" name="blind1" value="blind1" disabled>
+          <label for="blind1">Blind</label>
+          <input type="checkbox" id="wheels1" name="wheels1" value="wheels1" disabled>
+          <label for="wheels1">Wheels</label><br>        
+        </div>
+      </div>
+
+      <div id="countdown">
+        <div>
+          <span class="minutes"></span>
+          <div class="smalltext">minutes</div>
+        </div>
+        <div>
+          <span class="seconds"></span>
+          <div class="smalltext">seconds</div>
+        </div>
+      </div>
+
+      <div class="team" id="team2" hidden>
+        <h2 id="teamName2">Team 2</h2>
+        <div class="score" id="score2">0</div>
+        <div>
+          <table width="100%">
+            <tr>
+              <td colspan="3" width="100%">Last Hand</td>
+            </tr>
+            <tr>
+              <td colspan="3"><div class="lastHand" id="lastHand2">0</div></td>
+            </tr>
+            <tr>
+              <td width="30%">Bid</td>
+              <td width="40%">Books</td>
+              <td width="30%">Bags</td>
+            </tr>
+            <tr>
+              <td><div class="bid" id="bid2">0</div></td>
+              <td><div class="books" id="books2">0</div></td>
+              <td><div class="bags" id="bags2">0</div></td>
+            </tr>
+          </table>
+        </div>
+        <div id="bidSection2">
+          <p>
+            <button id="bidPlus2" onclick="addBid(2,1)">Bid +1</button>
+            <button id="bidMinus2" onclick="addBid(2,-1)">Bid -1</button>
+            <button id="lockBid2" onclick="lockBid(2)" disabled>Lock Bid</button>
+          </p>
+        </div>
+        <div id="bookSection2">
+          <p>
+            <button id="bookPlus2" onclick="addBook(2,1)" disabled>Book +1</button>
+            <button id="bookMinus2" onclick="addBook(2,-1)" disabled>Book -1</button>
+            <button id="calcScore2" onclick="calcScore(2)" disabled>Score</button>
+          </p>
+        </div>
+        <div id="checks2">
+          <input type="checkbox" id="blind2" name="blind2" value="blind2" disabled>
+          <label for="blind2">Blind</label>
+          <input type="checkbox" id="wheels2" name="wheels2" value="wheels2" disabled>
+          <label for="wheels2">Wheels</label><br>        
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>

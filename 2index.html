@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Spades Scoreboard</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+  </head>
+  <body>
+    <h1>Spades Scoreboard</h1>
+    <div id="start">
+      <input type="text" id="getTeam1" placeholder="Team 1"><br />
+      <input type="text" id="getTeam2" placeholder="Team 2"><br />
+      <button id="assign" onclick="assignTeams()">Assign Teams</button>
+    </div>
+
+    <div class="scoreboard">
+      <div class="team" id="team1" hidden>
+        <h2 id="teamName1">Team 1</h2>
+        <div class="score">0</div>
+        Bid: <div class="bid">0</div>
+        Books: <div class="books">0</div>
+        Bags: <div class="bags">0</div>
+        <div id="bidSection1">
+          <button id="bidPlus1" onclick="addBid(1,1)">Bid +1</button>
+          <button id="bidMinus1" onclick="addBid(1,-1)">Bid -1</button>
+          <button id="lockBid1" onclick="lockBid(1)" disabled>Lock Bid</button>
+        </div>
+        <div id="bookSection1">
+          <button id="bookPlus1" onclick="addBook(1,1)" disabled>Book +1</button>
+          <button id="bookMinus1" onclick="addBook(1,-1)" disabled>Book -1</button>
+          <button id="score1" onclick="calcScore(1)" disabled>Score</button>
+        </div>
+        <div id="checks1">
+          <input type="checkbox" id="blind1" name="blind1" value="blind1">
+          <label for="blind1">Blind</label>
+          <input type="checkbox" id="wheels1" name="wheels1" value="wheels1" disabled>
+          <label for="wheels1">Wheels</label><br>        
+        </div>
+
+      </div>
+      <div class="team" id="team2" hidden>
+        <h2 id="teamName2">Team 2</h2>
+        <div class="score">0</div>
+        Bid: <div class="bid">0</div>
+        Books: <div class="books">0</div>
+        Bags: <div class="bags">0</div>
+        <div id="bidSection2">
+          <button id="bidPlus2" onclick="addBid(2,1)">Bid +1</button>
+          <button id="bidMinus2" onclick="addBid(2,-1)">Bid -1</button>
+          <button id="lockBid2" onclick="lockBid(2)" disabled>Lock Bid</button>
+        </div>
+        <div id="bookSection2">
+          <button id="bookPlus2" onclick="addBook(2,1)" disabled>Book +1</button>
+          <button id="bookMinus2" onclick="addBook(2,-1)" disabled>Book -1</button>
+          <button id="score2" onclick="calcScore(2)" disabled>Score</button>
+        </div>
+        <div id="checks2">
+          <input type="checkbox" id="blind2" name="blind2" value="blind2">
+          <label for="blind2">Blind</label>
+          <input type="checkbox" id="wheels2" name="wheels2" value="wheels2" disabled>
+          <label for="wheels2">Wheels</label><br>        
+        </div>
+
+      </div>
+    </div>
+    <script src="2script.js"></script>
+  </body>
+</html>
