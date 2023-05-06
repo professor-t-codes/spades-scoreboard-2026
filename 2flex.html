@@ -5,48 +5,13 @@
     <!-- <link rel="stylesheet" type="text/css" href="style.css"> -->
     <!-- <link rel="stylesheet" type="text/css" href="4clock.css"> -->
     <link rel="stylesheet" type="text/css" href="2flex.css">
+    <!-- <link rel="stylesheet" type="text/css" href="2startform.css"> -->
     <script src="2flex.js"></script>
   </head>
-  <body>
-    <img src="WSOS_Banner.jpg" width="100%">
 
-<div class="separator"><h1></h1></div>
-<p></p>
-<div id="start">
-  <table align="center">
-    <tr>
-      <td class="double">
-        <input type="text" id="getTeam1" placeholder="Team 1"><br />
-      </td>
-    </tr>
-    <tr>
-      <td class="double">
-        <input type="text" id="getTeam2" placeholder="Team 2"><br />
-      </td>
-    </tr>
-    <tr>
-      <td class="right">
-        Time Limit:
-      </td>
-      <td>
-        <input type="number" id="timeLimit" value="30" step="5" min="5" max="60"> minutes<br />
-      </td>
-    </tr>
-    <tr>
-      <td class="right">
-        Winning Score:
-      </td>
-      <td>
-        <input type="number" id="winScore" value="500" step="50" min="200" max="1000"> points<br />
-      </td>
-    </tr>
-    <tr>
-      <td class="double">
-        <button id="assign" onclick="startGame()">Start Game</button>
-      </td>
-    </tr>
-  </table>
-</div>
+  <body>
+
+    <img src="WSOS_Banner.jpg" width="100%">
 
 <div class="separator"><h1></h1></div>
 <!----- BASKET US ---->
@@ -58,11 +23,11 @@
   <span class="colon"> </span>
   <span class="seconds"></span>
 </div>
-<div class="box boxteams boxhometeam" id="team_1">Team Bui</div>
+<div class="box boxteams boxhometeam" id="team_1">Team1</div>
 <div class="box boxpoints boxhomepoints" id="points_1">338</div>
 <div class="box space">-</div>
 <div class="box boxpoints boxawaypoints" id="points_2">135</div>
-<div class="box boxteams boxawayteam" id="team_2">JQ Suited</div>
+<div class="box boxteams boxawayteam" id="team_2">Team2</div>
 <!-- <div class="box boxmoment boxovertimeon" id="ovt"><span><em id="overtime">Game</em> <strong id="moment">4</strong></span></div> -->
 <div class="box boxmoment" id="ovt"><span><em id="overtime">Hand</em> <strong id="moment">4</strong></span></div>
       
@@ -80,10 +45,17 @@
 <div class="box secondliners boxbonus boxhomebonus boxbonuson" id="bonus_1">WHEELS</div>
 <div class="box secondliners boxbonus boxawaybonus boxbonusoff" id="bonus_2">BLIND</div>
 <!-- fine versione americana -->
-<!-- <div  class="separator"></div> -->
-</div>
+<div class="separator"></div>
+<!-- <button id="assign" onclick="clockSetup()">Start Clock</button> -->
 <button id="assign" onclick="startGame()">Start Game</button>
-<button id="assign" onclick="clockSetup()">Clock Setup</button>
+</div>
+<br/>
+<!-- <button id="newGame" onclick="newGame()">New Teams</button> -->
+<!-- <div class="separator"><h1></h1></div> -->
+
+<form action='2startform.html' class='form'>
+  <input id="newGame" class='button' type='submit' value='New Teams'>
+</form>
 
 </body>
 </html>

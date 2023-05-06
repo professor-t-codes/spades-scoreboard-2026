@@ -41,11 +41,6 @@ em {font-style:normal;}
 
 /*------ BASKETBALL ------*/
 
-#scoreboard {
-  /* display: none; */
-  visibility: hidden;
-}
-
 .containerbasket {
   float:left; width:auto;
   grid-template: auto / repeat(3, auto) calc(var(--pointswidth) + .5em) 1em auto;

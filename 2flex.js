@@ -18,6 +18,8 @@ const MAX_BID = 10;
 const MIN_BOOKS = 0;
 const MAX_BOOKS = 13;
 
+startGame();
+
 // function startGame() {
 //   if (document.getElementById("getTeam1").value != "") {
 //     teamNames[1] = document.getElementById("getTeam1").value;
@@ -42,9 +44,17 @@ const MAX_BOOKS = 13;
 // }
 
 function startGame() {
-  document.getElementById(`team_1`).textContent = teamNames[1];
-  document.getElementById(`team_2`).textContent = teamNames[2];
-  document.getElementById("scoreboard").style.visibility = "visible";
+  // document.getElementById(`team_1`).textContent = teamNames[1];
+  // document.getElementById(`team_2`).textContent = teamNames[2];
+
+  // timeLimit = document.getElementById("timeLimit").value;
+  // winScore = document.getElementById("winScore").value;
+
+  document.getElementById(`team_1`).innerHTML = teamNames[1];
+  document.getElementById(`team_2`).innerHTML = teamNames[2];
+
+  // document.getElementById("scoreboard").style.visibility = "visible";
+  clockSetup();
 }
 
 function addBid(team, points) {
