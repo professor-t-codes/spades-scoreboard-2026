@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Flex Spades Scoreboard</title>
+    <link rel="stylesheet" type="text/css" href="2startform.css">
+    <!-- <link rel="stylesheet" type="text/css" href="2flex.css"> -->
+    <!-- <script src="2flex.js"></script> -->
+  </head>
+  <body>
+
+    <img src="WSOS_Banner.jpg" width="100%">
+    <div><h1></h1></div>
+
+<form action='2flex.html' class='form' method="post">
+  <p class='field required half'>
+    <label class='label' for='team_1'>Team 1</label>
+    <input class='text-input' id='team_1' name='team_1' required type='text' placeholder="Team 1">
+  </p>
+  <p class='field required half'>
+    <label class='label' for='team_2'>Team 2</label>
+    <input class='text-input' id='team_2' name='team_2' required type='text' placeholder="Team 2">
+  </p>
+
+  <div class='field half'>
+    <label class='label'>Winning Score</label>
+    <ul class='options'>
+      <li class='option'>
+        <input class='option-input' id='win250' name='winScore' type='radio' value='250'>
+        <label class='option-label' for='win250'>250</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='win300' name='winScore' type='radio' value='300'>
+        <label class='option-label' for='win300'>300</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='win350' name='winScore' type='radio' value='350'>
+        <label class='option-label' for='win350'>350</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='win500' name='winScore' type='radio' value='500' checked>
+        <label class='option-label' for='win500'>500</label>
+      </li>
+    </ul>
+  </div>
+  <div class='field half'>
+    <label class='label'>Time Limit (minutes)</label>
+    <ul class='options'>
+      <li class='option'>
+        <input class='option-input' id='time15' name='timeLimit' type='radio' value='15'>
+        <label class='option-label' for='time15'>15</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='time20' name='timeLimit' type='radio' value='20'>
+        <label class='option-label' for='time20'>20</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='time30' name='timeLimit' type='radio' value='30' checked>
+        <label class='option-label' for='time30'>30</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='time45' name='timeLimit' type='radio' value='45'>
+        <label class='option-label' for='time45'>45</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='time60' name='timeLimit' type='radio' value='60'>
+        <label class='option-label' for='time60'>60</label>
+      </li>
+    </ul>
+  </div>
+  <!-- <p class='field'>
+    <label class='label' for='about'>About</label>
+    <textarea class='textarea' cols='50' id='about' name='about' rows='4'></textarea>
+  </p>
+  <p class='field half'>
+    <label class='label' for='select'>Position</label>
+    <select class='select' id='select'>
+      <option selected value='30'></option>
+      <option value='15'>15</option>
+      <option value='20'>20</option>
+      <option value='25'>25</option>
+      <option value='30'>30</option>
+      <option value='35'>35</option>
+      <option value='40'>40</option>
+      <option value='45'>45</option>
+      <option value='50'>50</option>
+      <option value='55'>55</option>
+      <option value='60'>60</option>
+    </select>
+  </p> -->
+  <p class='field half'>
+    <input class='button' type='submit' value='Setup Game'>
+  </p>
+</form>
+</body>
+</html>
