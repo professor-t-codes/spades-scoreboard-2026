@@ -6,12 +6,25 @@
     <!-- <link rel="stylesheet" type="text/css" href="2flex.css"> -->
     <!-- <script src="2flex.js"></script> -->
   </head>
+
+  <script>
+    function setupGame() {
+      let team_1 = document.getElementById(`team_1`).value;
+      let team_2 = document.getElementById(`team_2`).value;
+      let winScore = document.getElementById(`winScore`).value;
+      let timeLimit = document.getElementById(`timeLimit`).value;
+
+      document.getElementById("demo").innerHTML = "hello";
+    }
+  </script>
   <body>
 
     <img src="WSOS_Banner.jpg" width="100%">
     <div><h1></h1></div>
 
-<form action='2flex.html' class='form' method="post">
+    <p id="demo">hi</p>
+
+<form action='' class='form' method="post">
   <p class='field required half'>
     <label class='label' for='team_1'>Team 1</label>
     <input class='text-input' id='team_1' name='team_1' required type='text' placeholder="Team 1">
@@ -88,7 +101,9 @@
     </select>
   </p> -->
   <p class='field half'>
-    <input class='button' type='submit' value='Setup Game'>
+    <!-- <input class='button' onclick='setupGame()' value='Setup Game'> -->
+    <!-- <input class='button' onclick='setupGame()' type='submit' value='Setup Game'> -->
+    <button class='button' id="start" onclick="startGame()">Start Game</button>
   </p>
 </form>
 </body>

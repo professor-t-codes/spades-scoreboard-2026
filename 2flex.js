@@ -62,7 +62,6 @@ function addBid(team, points) {
   checkMaxMinBid(team);
   checkWheels(team);
 
-  // document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = bids[team];
   document.getElementById(`lockBid${team}`).disabled = false;
   document.getElementById(`bid${team}`).innerHTML = bids[team];
 }
@@ -78,8 +77,6 @@ function addBook(team, points) {
   // document.getElementById(`calcScore${team}`).disabled = false;
   // document.getElementById(`calcScore${other}`).disabled = false;
 
-  // document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[team];
-  // document.querySelector(`.team:nth-of-type(${other}) .books`).innerHTML = books[other];
   document.getElementById(`books${team}`).innerHTML = books[team];
   document.getElementById(`books${other}`).innerHTML = books[other];
 }
@@ -110,8 +107,6 @@ function addScore(team, mult=1) {
   scores[team] += score;
   lastHands[team] += score;
 
-  // document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
-  // document.querySelector(`.team:nth-of-type(${team}) .lastHand`).innerHTML = lastHands[team];
   document.getElementById(`score${team}`).innerHTML = scores[team];
   document.getElementById(`lastHand${team}`).innerHTML = lastHands[team];
 }
@@ -123,9 +118,6 @@ function addBags(team, points) {
 
   calcBags(team);
 
-  // document.querySelector(`.team:nth-of-type(${team}) .score`).innerHTML = scores[team];
-  // document.querySelector(`.team:nth-of-type(${team}) .lastHand`).innerHTML = lastHands[team];
-  // document.querySelector(`.team:nth-of-type(${team}) .bags`).innerHTML = bags[team];
   document.getElementById(`score${team}`).innerHTML = scores[team];
   document.getElementById(`lastHand${team}`).innerHTML = lastHands[team];
   document.getElementById(`bags${team}`).innerHTML = bags[team];
@@ -147,8 +139,7 @@ function resetHand(team) {
 
   document.getElementById(`blind${team}`).checked = false;
   document.getElementById(`wheels${team}`).checked = false;
-  // document.querySelector(`.team:nth-of-type(${team}) .bid`).innerHTML = 0;
-  // document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = 0;
+
   document.getElementById(`bid${team}`).innerHTML = 0;
   document.getElementById(`books${team}`).innerHTML = 0;
 }
@@ -168,7 +159,6 @@ function doubleBid(team) {
 
 function lockBid(team) {
   books[team] = bids[team];
-  // document.querySelector(`.team:nth-of-type(${team}) .books`).innerHTML = books[team];
   document.getElementById(`books${team}`).innerHTML = books[team];
 
   toggleButtons(team);
@@ -192,7 +182,6 @@ function checkMaxMinBooks(team) {
   } else if (books[team] > MAX_BOOKS) {
     books[team] = MAX_BOOKS;
   }
-  // unlockScoreButtons();
 }
 
 function checkFinalScore(team) {
@@ -282,22 +271,3 @@ function initializeClock(id, endtime) {
   updateClock();
   const timeinterval = setInterval(updateClock, 1000);
 }
-
-// function initializeClock(id, endtime) {
-//   const clock = document.getElementById(id);
-//   const minutesSpan = clock.querySelector('.minutes');
-//   const secondsSpan = clock.querySelector('.seconds');
-
-//   function updateClock() {
-//     const t = getTimeRemaining(endtime);
-//     minutesSpan.innerHTML = ('0' + t.minutes).slice(-2);
-//     secondsSpan.innerHTML = ('0' + t.seconds).slice(-2);
-
-//     if (t.total <= 0) {
-//       clearInterval(timeinterval);
-//     }
-//   }
-
-//   updateClock();
-//   const timeinterval = setInterval(updateClock, 1000);
-// }
