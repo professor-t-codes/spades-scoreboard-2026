@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Flex Spades Scoreboard</title>
+    <title>Flex Spades Game Setup</title>
     <link rel="stylesheet" type="text/css" href="2startform.css">
     <!-- <link rel="stylesheet" type="text/css" href="2flex.css"> -->
-    <!-- <script src="2flex.js"></script> -->
+    <script src="2flex.js"></script>
   </head>
 
-  <script>
+  <!-- <script>
     function setupGame() {
       let team_1 = document.getElementById(`team_1`).value;
       let team_2 = document.getElementById(`team_2`).value;
@@ -16,7 +16,7 @@
 
       document.getElementById("demo").innerHTML = "hello";
     }
-  </script>
+  </script> -->
   <body>
 
     <img src="WSOS_Banner.jpg" width="100%">
@@ -27,11 +27,11 @@
 <form action='' class='form' method="post">
   <p class='field required half'>
     <label class='label' for='team_1'>Team 1</label>
-    <input class='text-input' id='team_1' name='team_1' required type='text' placeholder="Team 1">
+    <input class='text-input' id='getTeam1' name='team_1' required type='text' placeholder="Team 1">
   </p>
   <p class='field required half'>
     <label class='label' for='team_2'>Team 2</label>
-    <input class='text-input' id='team_2' name='team_2' required type='text' placeholder="Team 2">
+    <input class='text-input' id='getTeam2' name='team_2' required type='text' placeholder="Team 2">
   </p>
 
   <div class='field half' id="chooseWinningScore">
@@ -275,12 +275,12 @@
     </ul>
   </div>
   <p class='field half'>
-    <button class='button' id="start" onclick="startGame()">Lock Bid</button>
-    <button class='button' id="start" onclick="startGame()">Score Hand</button>
+    <button class='button' id="start" onclick="lockBid()">Lock Bid</button>
+    <button class='button' id="start" onclick="scoreHand()">Score Hand</button>
   </p>
   <p class='field half'>
-    <button class='button' id="start" onclick="startGame()">Lock Bid</button>
-    <button class='button' id="start" onclick="startGame()">Score Hand</button>
+    <button class='button' id="start" onclick="lockBid()">Lock Bid</button>
+    <button class='button' id="start" onclick="scoreHand()">Score Hand</button>
   </p>
 </form>
 </body>

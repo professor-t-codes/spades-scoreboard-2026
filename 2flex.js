@@ -18,44 +18,50 @@ const MAX_BID = 10;
 const MIN_BOOKS = 0;
 const MAX_BOOKS = 13;
 
-startGame();
-
-// function startGame() {
-//   if (document.getElementById("getTeam1").value != "") {
-//     teamNames[1] = document.getElementById("getTeam1").value;
-//   }
-//   if (document.getElementById("getTeam2").value != "") {
-//     teamNames[2] = document.getElementById("getTeam2").value;
-//   }
-
-//   timeLimit = document.getElementById("timeLimit").value;
-//   winScore = document.getElementById("winScore").value;
-  
-//   const deadline = new Date(Date.parse(new Date()) + timeLimit * 60 * 1000);
-//   initializeClock('countdown', deadline);
-
-//   document.getElementById(`teamName1`).textContent = teamNames[1];
-//   document.getElementById(`teamName2`).textContent = teamNames[2];
-
-//   document.getElementById(`start`).hidden = true;
-//   // document.getElementById(`countdown`).hidden = true;
-//   document.getElementById(`team1`).hidden = false;
-//   document.getElementById(`team2`).hidden = false;
-// }
+// startGame();
 
 function startGame() {
-  // document.getElementById(`team_1`).textContent = teamNames[1];
-  // document.getElementById(`team_2`).textContent = teamNames[2];
+  // if (document.getElementById("getTeam1").value != "") {
+    // teamNames[1] = document.getElementById("getTeam1").value;
+  // }
+  // if (document.getElementById("getTeam2").value != "") {
+    // teamNames[2] = document.getElementById("getTeam2").value;
+  // }
 
   // timeLimit = document.getElementById("timeLimit").value;
   // winScore = document.getElementById("winScore").value;
+  for (let i = 1; i <= 2; i++) {
+    document.getElementById(`teamName_${i}`).textContent = teamNames[i];
+    document.getElementById(`points_${i}`).textContent = scores[i];
+    document.getElementById(`bid_${i}`).textContent = bids[i];
+    document.getElementById(`bags_${i}`).textContent = bags[i];
+    document.getElementById(`last_${i}`).textContent = lastHands[i];
+    checkWheels(i);
+    // if (bids[i] < 10) {
+    //   document.getElementById(`bonus_${i}`).classList.remove("boxbonuson");
+    //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
+    // }
+  }
 
-  document.getElementById(`team_1`).innerHTML = teamNames[1];
-  document.getElementById(`team_2`).innerHTML = teamNames[2];
-
-  // document.getElementById("scoreboard").style.visibility = "visible";
+  // document.getElementById(`start`).hidden = true;
+  // // document.getElementById(`countdown`).hidden = true;
+  // document.getElementById(`team1`).hidden = false;
+  // document.getElementById(`team2`).hidden = false;
   clockSetup();
 }
+
+// function startGame() {
+//   // document.getElementById(`team_1`).textContent = teamNames[1];
+//   // document.getElementById(`team_2`).textContent = teamNames[2];
+
+//   // timeLimit = document.getElementById("timeLimit").value;
+//   // winScore = document.getElementById("winScore").value;
+
+//   document.getElementById(`team_1`).innerHTML = teamNames[1];
+//   document.getElementById(`team_2`).innerHTML = teamNames[2];
+
+//   // document.getElementById("scoreboard").style.visibility = "visible";
+// }
 
 function addBid(team, points) {
   bids[team] += points;
@@ -165,8 +171,15 @@ function lockBid(team) {
 }
 
 function checkWheels(team) {
-  wheels[team] = bids[team] === 10 ? true : false;
-  document.getElementById(`wheels${team}`).checked = wheels[team];
+  // wheels[team] = bids[team] === 10 ? true : false;
+  // document.getElementById(`wheels${team}`).checked = wheels[team];
+  if (bids[team] === 10) {
+    document.getElementById(`bonus_${team}`).classList.add("boxbonuson");
+    document.getElementById(`bonus_${team}`).classList.remove("boxbonusoff");
+  } else {
+    document.getElementById(`bonus_${team}`).classList.remove("boxbonuson");
+    document.getElementById(`bonus_${team}`).classList.add("boxbonusoff");
+  }
 }
 
 function checkMaxMinBid(team) {
