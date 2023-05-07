@@ -176,9 +176,11 @@ function checkWheels(team) {
   if (bids[team] === 10) {
     document.getElementById(`bonus_${team}`).classList.add("boxbonuson");
     document.getElementById(`bonus_${team}`).classList.remove("boxbonusoff");
+    document.getElementById(`bonus_${team}`).textContent = "WHEELS";
   } else {
     document.getElementById(`bonus_${team}`).classList.remove("boxbonuson");
     document.getElementById(`bonus_${team}`).classList.add("boxbonusoff");
+    document.getElementById(`bonus_${team}`).textContent = "";
   }
 }
 
