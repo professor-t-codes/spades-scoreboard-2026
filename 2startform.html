@@ -4,32 +4,34 @@
     <title>Flex Spades Game Setup</title>
     <link rel="stylesheet" type="text/css" href="2startform.css">
     <!-- <link rel="stylesheet" type="text/css" href="2flex.css"> -->
-    <script src="2flex.js"></script>
+    <!-- <script src="2flex.js"></script> -->
   </head>
 
-  <!-- <script>
-    function setupGame() {
-      let team_1 = document.getElementById(`team_1`).value;
-      let team_2 = document.getElementById(`team_2`).value;
+  <script>
+    function setupGamelocal() {
+      // let team_1 = document.getElementById(`getTeam1`).value;
+      // let team_2 = document.getElementById(`getTeam2`).value;
       let winScore = document.getElementById(`winScore`).value;
-      let timeLimit = document.getElementById(`timeLimit`).value;
+      // let timeLimit = document.getElementById(`timeLimit`).value;
 
-      document.getElementById("demo").innerHTML = "hello";
+      document.getElementById("demo").innerHTML = winScore;
+      // document.getElementById("team1div").visible = false;
+      // document.getElementById("team2div").visible = false;
     }
-  </script> -->
+  </script>
   <body>
 
     <img src="WSOS_Banner.jpg" width="100%">
     <div><h1></h1></div>
 
-    <!-- <p id="demo">hi</p> -->
+    <p id="demo">hi</p>
 
 <form action='' class='form' method="post">
-  <p class='field required half'>
+  <p class='field required half' id="team1div">
     <label class='label' for='team_1'>Team 1</label>
     <input class='text-input' id='getTeam1' name='team_1' required type='text' placeholder="Team 1">
   </p>
-  <p class='field required half'>
+  <p class='field required half' id="team2div">
     <label class='label' for='team_2'>Team 2</label>
     <input class='text-input' id='getTeam2' name='team_2' required type='text' placeholder="Team 2">
   </p>
@@ -83,11 +85,11 @@
   <p class='field half'>
     <!-- <input class='button' onclick='setupGame()' value='Setup Game'> -->
     <!-- <input class='button' onclick='setupGame()' type='submit' value='Setup Game'> -->
-    <button class='button' id="start" onclick="startGame()">Start Game</button>
+    <button class='button' id="start" onclick="setupGamelocal()">Start Game</button>
   </p>
   <p class='field half'></p>
   <div class='field half' id="bid_team1">
-    <label class='label'>Bid</label>
+    <label class='label'>Team 1 Bid</label>
     <ul class='options'>
       <li class='option'>
         <input class='option-input' id='bid1_4' name='bid1' type='radio' value='4'>
@@ -120,7 +122,7 @@
     </ul>
   </div>
   <div class='field half' id="bid_team2">
-    <label class='label'>Bid</label>
+    <label class='label'>Team 2 Bid</label>
     <ul class='options'>
       <li class='option'>
         <input class='option-input' id='bid2_4' name='bid2' type='radio' value='4'>
@@ -153,7 +155,7 @@
     </ul>
   </div>
   <div class='field half' id="books_team1">
-    <label class='label'>Books</label>
+    <label class='label'>Team 1 Books</label>
     <ul class='options'>
       <li class='option'>
         <input class='option-input' id='books1_0' name='books1' type='radio' value='0'>
@@ -214,7 +216,7 @@
     </ul>
   </div>
   <div class='field half' id="books_team2">
-    <label class='label'>Books</label>
+    <label class='label'>Team 2 Books</label>
     <ul class='options'>
       <li class='option'>
         <input class='option-input' id='books2_0' name='books2' type='radio' value='0'>
