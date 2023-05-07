@@ -32,7 +32,7 @@ function startGame() {
   // winScore = document.getElementById("winScore").value;
   for (let i = 1; i <= 2; i++) {
     document.getElementById(`teamName_${i}`).textContent = teamNames[i];
-    document.getElementById(`points_${i}`).textContent = scores[i];
+    document.getElementById(`score_${i}`).textContent = scores[i];
     document.getElementById(`bid_${i}`).textContent = bids[i];
     document.getElementById(`bags_${i}`).textContent = bags[i];
     document.getElementById(`last_${i}`).textContent = lastHands[i];
@@ -69,7 +69,7 @@ function addBid(team, points) {
   checkWheels(team);
 
   document.getElementById(`lockBid${team}`).disabled = false;
-  document.getElementById(`bid${team}`).innerHTML = bids[team];
+  document.getElementById(`bid_${team}`).innerHTML = bids[team];
 }
 
 function addBook(team, points) {
@@ -83,8 +83,8 @@ function addBook(team, points) {
   // document.getElementById(`calcScore${team}`).disabled = false;
   // document.getElementById(`calcScore${other}`).disabled = false;
 
-  document.getElementById(`books${team}`).innerHTML = books[team];
-  document.getElementById(`books${other}`).innerHTML = books[other];
+  document.getElementById(`books_${team}`).innerHTML = books[team];
+  document.getElementById(`books_${other}`).innerHTML = books[other];
 }
 
 function calcScore(team) {
@@ -113,8 +113,8 @@ function addScore(team, mult=1) {
   scores[team] += score;
   lastHands[team] += score;
 
-  document.getElementById(`score${team}`).innerHTML = scores[team];
-  document.getElementById(`lastHand${team}`).innerHTML = lastHands[team];
+  document.getElementById(`score_${team}`).innerHTML = scores[team];
+  document.getElementById(`last_${team}`).innerHTML = lastHands[team];
 }
 
 function addBags(team, points) {
@@ -124,9 +124,9 @@ function addBags(team, points) {
 
   calcBags(team);
 
-  document.getElementById(`score${team}`).innerHTML = scores[team];
-  document.getElementById(`lastHand${team}`).innerHTML = lastHands[team];
-  document.getElementById(`bags${team}`).innerHTML = bags[team];
+  document.getElementById(`score_${team}`).innerHTML = scores[team];
+  document.getElementById(`last_${team}`).innerHTML = lastHands[team];
+  document.getElementById(`bags_${team}`).innerHTML = bags[team];
 }
 
 function calcBags(team) {
@@ -143,11 +143,11 @@ function resetHand(team) {
   blinds[team] = false;
   wheels[team] = false;
 
-  document.getElementById(`blind${team}`).checked = false;
-  document.getElementById(`wheels${team}`).checked = false;
-
-  document.getElementById(`bid${team}`).innerHTML = 0;
-  document.getElementById(`books${team}`).innerHTML = 0;
+  // document.getElementById(`blind${team}`).checked = false;
+  // document.getElementById(`wheels${team}`).checked = false;
+  checkWheels(team);
+  document.getElementById(`bid_${team}`).innerHTML = 0;
+  document.getElementById(`books_${team}`).innerHTML = 0;
 }
 
 function resetAllHands() {
@@ -156,16 +156,18 @@ function resetAllHands() {
 }
 
 function doubleBid(team) {
-  blinds[team] = document.getElementById(`blind${team}`).checked;
-  wheels[team] = document.getElementById(`wheels${team}`).checked;
+  // blinds[team] = document.getElementById(`blind${team}`).checked;
+  // wheels[team] = document.getElementById(`wheels${team}`).checked;
+  // wheels[team] = document.getElementById(`bonus_${team}`).textContent == "WHEELS";
 
-  if (blinds[team] || wheels[team])
+  // if (blinds[team] || wheels[team])
+  if (wheels[team])
     bids[team] *= 2;
 }
 
 function lockBid(team) {
   books[team] = bids[team];
-  document.getElementById(`books${team}`).innerHTML = books[team];
+  // document.getElementById(`books${team}`).innerHTML = books[team];
 
   toggleButtons(team);
 }
@@ -177,10 +179,12 @@ function checkWheels(team) {
     document.getElementById(`bonus_${team}`).classList.add("boxbonuson");
     document.getElementById(`bonus_${team}`).classList.remove("boxbonusoff");
     document.getElementById(`bonus_${team}`).textContent = "WHEELS";
+    wheels[team] = true;
   } else {
     document.getElementById(`bonus_${team}`).classList.remove("boxbonuson");
     document.getElementById(`bonus_${team}`).classList.add("boxbonusoff");
     document.getElementById(`bonus_${team}`).textContent = "";
+    wheels[team] = false;
   }
 }
 

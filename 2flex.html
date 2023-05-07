@@ -5,7 +5,7 @@
     <!-- <link rel="stylesheet" type="text/css" href="style.css"> -->
     <!-- <link rel="stylesheet" type="text/css" href="4clock.css"> -->
     <link rel="stylesheet" type="text/css" href="2flex.css">
-    <!-- <link rel="stylesheet" type="text/css" href="2startform.css"> -->
+    <link rel="stylesheet" type="text/css" href="2startform.css">
     <script src="2flex.js"></script>
   </head>
 
@@ -24,16 +24,16 @@
   <span class="seconds"></span>
 </div>
 <div class="box boxteams boxhometeam" id="teamName_1">Team1</div>
-<div class="box boxpoints boxhomepoints" id="points_1">338</div>
+<div class="box boxpoints boxhomepoints" id="score_1">338</div>
 <div class="box space">-</div>
 <div class="box boxteams boxawayteam" id="teamName_2">Team2</div>
-<div class="box boxpoints boxawaypoints" id="points_2">135</div>
+<div class="box boxpoints boxawaypoints" id="score_2">135</div>
 <!-- <div class="box boxmoment boxovertimeon" id="ovt"><span><em id="overtime">Game</em> <strong id="moment">4</strong></span></div> -->
 <!-- <div class="box boxmoment" id="ovt"><span><em id="overtime">Hand</em> <strong id="moment">4</strong></span></div> -->
       
 <!-- versione americana (classe secondliners) | visibile [secondliners] nascosta [secondlinersoff] -->
-<div class="box secondliners boxbid boxhomebid" id="bid_1">10</div>
-<div class="box secondliners boxbid boxawaybid" id="bid_2">4</div>
+<div class="box secondliners boxbid boxhomebid" id="bid_1">10</div><span id="books_1"></span>
+<div class="box secondliners boxbid boxawaybid" id="bid_2">4</div><span id="books_2"></span>
 
 <div class="box secondliners boxbags boxhomebags" id="bags_1">8</div>
 <div class="box secondliners boxbags boxawaybags" id="bags_2">5</div>
@@ -56,6 +56,31 @@
 <!-- <form action='2startform.html' class='form'>
   <input id="newGame" class='button' type='submit' value='New Teams'>
 </form> -->
+
+
+<!-- <div id="bidSection1"> -->
+<div class="box boxbuttons boxhomebuttons" id="buttons1">
+  <button id="bidPlus1" onclick="addBid(1,1)">Bid +1</button>
+  <button id="bidMinus1" onclick="addBid(1,-1)">Bid -1</button>
+  <button id="lockBid1" onclick="lockBid(1)" disabled>Lock Bid</button>
+  <button id="bookPlus1" onclick="addBook(1,1)" disabled>Book +1</button>
+  <button id="bookMinus1" onclick="addBook(1,-1)" disabled>Book -1</button>
+  <button id="calcScore1" onclick="calcScore(1)" disabled>Score</button>
+</div>
+
+<div class="box boxbuttons boxawaybuttons" id="buttons2">
+  <p>
+  <button id="bidPlus2" onclick="addBid(2,1)">Bid +1</button>
+  <button id="bidMinus2" onclick="addBid(2,-1)">Bid -1</button>
+  <button id="lockBid2" onclick="lockBid(2)" disabled>Lock Bid</button>
+</p>
+<p>
+  <button id="bookPlus2" onclick="addBook(2,1)" disabled>Book +1</button>
+  <button id="bookMinus2" onclick="addBook(2,-1)" disabled>Book -1</button>
+  <button id="calcScore2" onclick="calcScore(2)" disabled>Score</button>
+</p>
+</div>
+
 
 </body>
 </html>
