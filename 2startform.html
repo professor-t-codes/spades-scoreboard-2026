@@ -22,7 +22,7 @@
     <img src="WSOS_Banner.jpg" width="100%">
     <div><h1></h1></div>
 
-    <p id="demo">hi</p>
+    <!-- <p id="demo">hi</p> -->
 
 <form action='' class='form' method="post">
   <p class='field required half'>
@@ -34,7 +34,7 @@
     <input class='text-input' id='team_2' name='team_2' required type='text' placeholder="Team 2">
   </p>
 
-  <div class='field half'>
+  <div class='field half' id="chooseWinningScore">
     <label class='label'>Winning Score</label>
     <ul class='options'>
       <li class='option'>
@@ -55,7 +55,7 @@
       </li>
     </ul>
   </div>
-  <div class='field half'>
+  <div class='field half' id="chooseTimeLimit">
     <label class='label'>Time Limit (minutes)</label>
     <ul class='options'>
       <li class='option'>
@@ -80,30 +80,207 @@
       </li>
     </ul>
   </div>
-  <!-- <p class='field'>
-    <label class='label' for='about'>About</label>
-    <textarea class='textarea' cols='50' id='about' name='about' rows='4'></textarea>
-  </p>
-  <p class='field half'>
-    <label class='label' for='select'>Position</label>
-    <select class='select' id='select'>
-      <option selected value='30'></option>
-      <option value='15'>15</option>
-      <option value='20'>20</option>
-      <option value='25'>25</option>
-      <option value='30'>30</option>
-      <option value='35'>35</option>
-      <option value='40'>40</option>
-      <option value='45'>45</option>
-      <option value='50'>50</option>
-      <option value='55'>55</option>
-      <option value='60'>60</option>
-    </select>
-  </p> -->
   <p class='field half'>
     <!-- <input class='button' onclick='setupGame()' value='Setup Game'> -->
     <!-- <input class='button' onclick='setupGame()' type='submit' value='Setup Game'> -->
     <button class='button' id="start" onclick="startGame()">Start Game</button>
+  </p>
+  <p class='field half'></p>
+  <div class='field half' id="bid_team1">
+    <label class='label'>Bid</label>
+    <ul class='options'>
+      <li class='option'>
+        <input class='option-input' id='bid1_4' name='bid1' type='radio' value='4'>
+        <label class='option-label' for='bid1_4'>4</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid1_5' name='bid1' type='radio' value='5'>
+        <label class='option-label' for='bid1_5'>5</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid1_6' name='bid1' type='radio' value='6'>
+        <label class='option-label' for='bid1_6'>6</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid1_7' name='bid1' type='radio' value='7'>
+        <label class='option-label' for='bid1_7'>7</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid1_8' name='bid1' type='radio' value='8'>
+        <label class='option-label' for='bid1_8'>8</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid1_9' name='bid1' type='radio' value='9'>
+        <label class='option-label' for='bid1_9'>9</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid1_10' name='bid1' type='radio' value='10'>
+        <label class='option-label' for='bid1_10'>10</label>
+      </li>
+    </ul>
+  </div>
+  <div class='field half' id="bid_team2">
+    <label class='label'>Bid</label>
+    <ul class='options'>
+      <li class='option'>
+        <input class='option-input' id='bid2_4' name='bid2' type='radio' value='4'>
+        <label class='option-label' for='bid2_4'>4</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid2_5' name='bid2' type='radio' value='5'>
+        <label class='option-label' for='bid2_5'>5</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid2_6' name='bid2' type='radio' value='6'>
+        <label class='option-label' for='bid2_6'>6</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid2_7' name='bid2' type='radio' value='7'>
+        <label class='option-label' for='bid2_7'>7</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid2_8' name='bid2' type='radio' value='8'>
+        <label class='option-label' for='bid2_8'>8</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid2_9' name='bid2' type='radio' value='9'>
+        <label class='option-label' for='bid2_9'>9</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='bid2_10' name='bid2' type='radio' value='10'>
+        <label class='option-label' for='bid2_10'>10</label>
+      </li>
+    </ul>
+  </div>
+  <div class='field half' id="books_team1">
+    <label class='label'>Books</label>
+    <ul class='options'>
+      <li class='option'>
+        <input class='option-input' id='books1_0' name='books1' type='radio' value='0'>
+        <label class='option-label' for='books1_0'>0</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_1' name='books1' type='radio' value='1'>
+        <label class='option-label' for='books1_1'>1</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_2' name='books1' type='radio' value='2'>
+        <label class='option-label' for='books1_2'>2</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_3' name='books1' type='radio' value='3'>
+        <label class='option-label' for='books1_3'>3</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_4' name='books1' type='radio' value='4'>
+        <label class='option-label' for='books1_4'>4</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_5' name='books1' type='radio' value='5'>
+        <label class='option-label' for='books1_5'>5</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_6' name='books1' type='radio' value='6'>
+        <label class='option-label' for='books1_6'>6</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_7' name='books1' type='radio' value='7'>
+        <label class='option-label' for='books1_7'>7</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_8' name='books1' type='radio' value='8'>
+        <label class='option-label' for='books1_8'>8</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_9' name='books1' type='radio' value='9'>
+        <label class='option-label' for='books1_9'>9</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_10' name='books1' type='radio' value='10'>
+        <label class='option-label' for='books1_10'>10</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_11' name='books1' type='radio' value='11'>
+        <label class='option-label' for='books1_11'>11</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_12' name='books1' type='radio' value='12'>
+        <label class='option-label' for='books1_12'>12</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books1_13' name='books1' type='radio' value='13'>
+        <label class='option-label' for='books1_13'>13</label>
+      </li>
+    </ul>
+  </div>
+  <div class='field half' id="books_team2">
+    <label class='label'>Books</label>
+    <ul class='options'>
+      <li class='option'>
+        <input class='option-input' id='books2_0' name='books2' type='radio' value='0'>
+        <label class='option-label' for='books2_0'>0</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_1' name='books2' type='radio' value='1'>
+        <label class='option-label' for='books2_1'>1</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_2' name='books2' type='radio' value='2'>
+        <label class='option-label' for='books2_2'>2</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_3' name='books2' type='radio' value='3'>
+        <label class='option-label' for='books2_3'>3</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_4' name='books2' type='radio' value='4'>
+        <label class='option-label' for='books2_4'>4</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_5' name='books2' type='radio' value='5'>
+        <label class='option-label' for='books2_5'>5</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_6' name='books2' type='radio' value='6'>
+        <label class='option-label' for='books2_6'>6</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_7' name='books2' type='radio' value='7'>
+        <label class='option-label' for='books2_7'>7</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_8' name='books2' type='radio' value='8'>
+        <label class='option-label' for='books2_8'>8</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_9' name='books2' type='radio' value='9'>
+        <label class='option-label' for='books2_9'>9</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_10' name='books2' type='radio' value='10'>
+        <label class='option-label' for='books2_10'>10</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_11' name='books2' type='radio' value='11'>
+        <label class='option-label' for='books2_11'>11</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_12' name='books2' type='radio' value='12'>
+        <label class='option-label' for='books2_12'>12</label>
+      </li>
+      <li class='option'>
+        <input class='option-input' id='books2_13' name='books2' type='radio' value='13'>
+        <label class='option-label' for='books2_13'>13</label>
+      </li>
+    </ul>
+  </div>
+  <p class='field half'>
+    <button class='button' id="start" onclick="startGame()">Lock Bid</button>
+    <button class='button' id="start" onclick="startGame()">Score Hand</button>
+  </p>
+  <p class='field half'>
+    <button class='button' id="start" onclick="startGame()">Lock Bid</button>
+    <button class='button' id="start" onclick="startGame()">Score Hand</button>
   </p>
 </form>
 </body>
