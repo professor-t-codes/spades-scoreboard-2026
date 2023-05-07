@@ -1,6 +1,6 @@
 // Array[0] is dummy slot
 let teamNames = ["", 
-  "Knuck If You Stuck",
+  "Team Bui",
   "JQ Suited"
 ];
 let scores = [0,0,0];
@@ -37,12 +37,17 @@ function startGame() {
     document.getElementById(`bags_${i}`).textContent = bags[i];
     document.getElementById(`last_${i}`).textContent = lastHands[i];
     checkWheels(i);
+
+    // document.getElementById(`bonus_${team}`).classList.add("boxbonuson");
+    
     // if (bids[i] < 10) {
-    //   document.getElementById(`bonus_${i}`).classList.remove("boxbonuson");
-    //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
-    // }
+      //   document.getElementById(`bonus_${i}`).classList.remove("boxbonuson");
+      //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
+      // }
   }
   document.getElementById(`assign`).hidden = true;
+  toggleHidden();
+  // document.getElementsByClassName("buttons").classList.remove("hidden");
   // document.getElementById(`start`).hidden = true;
   // // document.getElementById(`countdown`).hidden = true;
   // document.getElementById(`team1`).hidden = false;
@@ -206,9 +211,9 @@ function checkMaxMinBooks(team) {
 function checkFinalScore(team) {
   let other = getOther(team);
   if (scores[team] > winScore) {
-    lockAllButtons(team);
+    endGame(team);
   } else if (scores[other] > winScore) {
-    lockAllButtons(team);
+    endGame(team);
   }
 }
 
@@ -227,6 +232,13 @@ function toggleButtons(team) {
   unlockScoreButtons();
 }
 
+function toggleHidden() {
+  var hiddenItems = document.getElementsByClassName("buttons");
+  for (let i = 0; i < hiddenItems.length; i++) {
+    hiddenItems[i].classList.remove("hidden");
+  }
+}
+
 function unlockScoreButtons() {
   // let locked1 = document.getElementById(`lockBid1`).disabled;
   // let locked2 = document.getElementById(`lockBid2`).disabled;
@@ -239,16 +251,19 @@ function unlockScoreButtons() {
   }
 }
 
-function lockAllButtons(team) {
-  // for (let i = 1; i <= 2; i++) {
+function endGame(team) {
+  for (let i = 1; i <= 2; i++) {
     document.getElementById(`bidPlus${team}`).disabled = true;
     document.getElementById(`bidMinus${team}`).disabled = true;
     document.getElementById(`lockBid${team}`).disabled = true;
     document.getElementById(`bookPlus${team}`).disabled = true;
     document.getElementById(`bookMinus${team}`).disabled = true;
     document.getElementById(`calcScore${team}`).disabled = true;
-    document.getElementById(`checks${team}`).hidden = true;
-  // }
+    document.getElementById(`assign`).hidden = false;
+    
+    // document.getElementById(`checks${team}`).hidden = true;
+  }
+  // clockSetup(0);
 }
 
 function getOther(team) {

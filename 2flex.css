@@ -21,7 +21,7 @@
 --labelsmargin: 1.0em;
 }
 
-html, body {margin:0; padding:0;}
+html, body {margin:0; padding:0;color:#eee}
 em {font-style:normal;}
 .box, div {box-sizing: border-box; display:flex; align-items:center; height:100%;}
 .container {
@@ -45,6 +45,10 @@ em {font-style:normal;}
   float:left; width:auto;
   grid-template: auto / repeat(3, auto) calc(var(--pointswidth) + .5em) 1em auto;
   column-gap:0; font-size:7vw; 
+}
+
+.hidden {
+  visibility: hidden;
 }
 
 .containerbasket .box {align-items: flex-start;}
