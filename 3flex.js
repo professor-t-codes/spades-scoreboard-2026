@@ -38,11 +38,10 @@ function startGame() {
     document.getElementById(`last_${i}`).textContent = lastHands[i];
     checkWheels(i);
     // if (bids[i] < 10) {
-    //   document.getElementById(`bonus_${i}`).classList.remove("boxbonuson");
-    //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
-    // }
-  }
-
+      //   document.getElementById(`bonus_${i}`).classList.remove("boxbonuson");
+      //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
+      // }
+    }
   // document.getElementById(`start`).hidden = true;
   // // document.getElementById(`countdown`).hidden = true;
   // document.getElementById(`team1`).hidden = false;
