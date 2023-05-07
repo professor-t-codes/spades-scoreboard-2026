@@ -42,7 +42,7 @@ function startGame() {
     //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
     // }
   }
-
+  document.getElementById(`assign`).hidden = true;
   // document.getElementById(`start`).hidden = true;
   // // document.getElementById(`countdown`).hidden = true;
   // document.getElementById(`team1`).hidden = false;
