@@ -1,6 +1,6 @@
 // Array[0] is dummy slot
 let teamNames = ["", 
-  "Team Bui",
+  "Knuck If You Stuck",
   "JQ Suited"
 ];
 let scores = [0,0,0];
@@ -11,7 +11,7 @@ let lastHands = [0,0,0];
 let blinds = [false, false, false];
 let wheels = [false, false, false];
 let timeLimit = 30;
-let winScore = 500;
+let winScore = 350;
 
 const MIN_BID = 4;
 const MAX_BID = 10;
