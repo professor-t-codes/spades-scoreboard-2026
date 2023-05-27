@@ -1,7 +1,7 @@
 // Array[0] is dummy slot
 let teamNames = ["", 
-  "Knuck If You Stuck",
-  "JQ Suited"
+  "The Reigning Champs",
+  "Good Cop, Bad Cop"
 ];
 let scores = [0,0,0];
 let bids = [0,0,0];

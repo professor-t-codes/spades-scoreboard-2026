@@ -32,8 +32,8 @@
 <!-- <div class="box boxmoment" id="ovt"><span><em id="overtime">Hand</em> <strong id="moment">4</strong></span></div> -->
       
 <!-- versione americana (classe secondliners) | visibile [secondliners] nascosta [secondlinersoff] -->
-<div class="box secondliners boxbid boxhomebid" id="bid_1">10</div><span id="books_1"></span>
-<div class="box secondliners boxbid boxawaybid" id="bid_2">4</div><span id="books_2"></span>
+<div class="box secondliners boxbid boxhomebid" id="bid_1">10</div><span id="bid_1"></span>
+<div class="box secondliners boxbid boxawaybid" id="bid_2">4</div><span id="bid_2"></span>
 
 <div class="box secondliners boxbags boxhomebags" id="bags_1">8</div>
 <div class="box secondliners boxbags boxawaybags" id="bags_2">5</div>
@@ -47,7 +47,7 @@
 <!-- fine versione americana -->
 <!-- <div class="separator"></div> -->
 <!-- <button id="assign" onclick="clockSetup()">Start Clock</button> -->
-<button id="assign" onclick="startGame()">Start Game</button>
+<!-- <button id="assign" onclick="startGame()">Start Game</button> -->
 </div>
 
 <!-- <button id="newGame" onclick="newGame()">New Teams</button> -->
@@ -57,7 +57,10 @@
   <input id="newGame" class='button' type='submit' value='New Teams'>
 </form> -->
 
-<div class="separator buttons hidden"><h2>Team 1</h2></div>
+<p></p>
+<button id="assign" onclick="startGame()">Start Game</button>
+
+<div class="separator buttons hidden">Team 1</div>
 <div class="containerbasket buttons hidden" id="buttons1">
   <button id="bidPlus1" onclick="addBid(1,1)">Bid +1</button>
   <button id="bidMinus1" onclick="addBid(1,-1)">Bid -1</button>
@@ -65,6 +68,7 @@
   <button id="bookPlus1" onclick="addBook(1,1)" disabled>Book +1</button>
   <button id="bookMinus1" onclick="addBook(1,-1)" disabled>Book -1</button>
   <button id="calcScore1" onclick="calcScore(1)" disabled>Score</button>
+  <!-- <p id="books_1"></p> -->
 </div>
 
 <div class="separator buttons hidden"><h2>Team 2</h2></div>
@@ -76,8 +80,8 @@
   <button id="bookPlus2" onclick="addBook(2,1)" disabled>Book +1</button>
   <button id="bookMinus2" onclick="addBook(2,-1)" disabled>Book -1</button>
   <button id="calcScore2" onclick="calcScore(2)" disabled>Score</button>
+  <!-- <p id="books_2"></p> -->
 </div>
-
 
 </body>
 </html>
