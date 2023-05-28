@@ -90,8 +90,8 @@ function addBook(team, points) {
   // document.getElementById(`calcScore${team}`).disabled = false;
   // document.getElementById(`calcScore${other}`).disabled = false;
 
-  document.getElementById(`books_${team}`).innerHTML = books[team];
-  document.getElementById(`books_${other}`).innerHTML = books[other];
+  document.getElementById(`books_${team}`).value = books[team];
+  document.getElementById(`books_${other}`).value = books[other];
 }
 
 function calcScore(team) {
@@ -111,6 +111,8 @@ function calcScore(team) {
     document.getElementById(`calcScore${team}`).disabled = true;
   
     checkFinalScore(team);
+    books[team] += 0;
+    document.getElementById(`books_${team}`).value = books[team];
   }
 }
 
@@ -154,7 +156,7 @@ function resetHand(team) {
   // document.getElementById(`wheels${team}`).checked = false;
   checkWheels(team);
   document.getElementById(`bid_${team}`).innerHTML = 0;
-  document.getElementById(`books_${team}`).innerHTML = 0;
+  document.getElementById(`books_${team}`).innerHTML = "X";
 }
 
 function resetAllHands() {
