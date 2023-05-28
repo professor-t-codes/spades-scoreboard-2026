@@ -1,6 +1,6 @@
 // Array[0] is dummy slot
 let teamNames = ["", 
-  "The Reigning Champs",
+  "Reigning Champs",
   "Good Cop, Bad Cop"
 ];
 let scores = [0,0,0];
@@ -45,7 +45,9 @@ function startGame() {
       //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
       // }
   }
-  document.getElementById(`assign`).hidden = true;
+  document.getElementById(`assign`).classList.add("hidden");
+  //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
+
   toggleHidden();
   // document.getElementsByClassName("buttons").classList.remove("hidden");
   // document.getElementById(`start`).hidden = true;
@@ -112,9 +114,9 @@ function calcScore(team) {
   }
 }
 
-function addScore(team, mult=1) {
+function addScore(team, multi=1) {
   doubleBid(team);
-  let score = bids[team] * 10 * mult;
+  let score = bids[team] * 10 * multi;
   scores[team] += score;
   lastHands[team] += score;
 
