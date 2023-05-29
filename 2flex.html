@@ -13,6 +13,15 @@
 
     <img src="WSOS_Banner.jpg" width="100%">
 
+    <!-- <div id="popup">
+      <div id="popup-content">
+        <h2>Pop-up Box</h2>
+        <p>This is a pop-up box.</p>
+        <button onclick="closePopup()">Close</button>
+        <button onclick="changeBackgroundColor()">Change Background Color</button>
+      </div>
+    </div> -->
+
 <!-- <div class="separator"><h1></h1></div> -->
 <!----- BASKET US ---->
 <div class="container containerbasket" id="scoreboard">
@@ -32,8 +41,8 @@
 <!-- <div class="box boxmoment" id="ovt"><span><em id="overtime">Hand</em> <strong id="moment">4</strong></span></div> -->
       
 <!-- versione americana (classe secondliners) | visibile [secondliners] nascosta [secondlinersoff] -->
-<div class="box secondliners boxbid boxhomebid" id="bid_1">10</div><span id="bid_1"></span>
-<div class="box secondliners boxbid boxawaybid" id="bid_2">4</div><span id="bid_2"></span>
+<div class="box secondliners boxbid boxhomebid" id="bid_1">10</div>
+<div class="box secondliners boxbid boxawaybid" id="bid_2">4</div>
 
 <div class="box secondliners boxbags boxhomebags" id="bags_1">8</div>
 <div class="box secondliners boxbags boxawaybags" id="bags_2">5</div>
@@ -70,6 +79,7 @@
   <button id="bidPlus1" onclick="addBid(1,1)">Bid +1</button>
   <button id="bidMinus1" onclick="addBid(1,-1)">Bid -1</button>
   <button id="lockBid1" onclick="lockBid(1)" disabled>Lock Bid</button>
+  <input type="text" size="2" id="bid1" value="0" disabled>
   <button id="bookPlus1" onclick="addBook(1,1)" disabled>Book +1</button>
   <button id="bookMinus1" onclick="addBook(1,-1)" disabled>Book -1</button>
   <button id="calcScore1" onclick="calcScore(1)" disabled>Score</button>
@@ -82,6 +92,7 @@
   <button id="bidPlus2" onclick="addBid(2,1)">Bid +1</button>
   <button id="bidMinus2" onclick="addBid(2,-1)">Bid -1</button>
   <button id="lockBid2" onclick="lockBid(2)" disabled>Lock Bid</button>
+  <input type="text" size="2" id="bid2" value="0" disabled>
   <button id="bookPlus2" onclick="addBook(2,1)" disabled>Book +1</button>
   <button id="bookMinus2" onclick="addBook(2,-1)" disabled>Book -1</button>
   <button id="calcScore2" onclick="calcScore(2)" disabled>Score</button>
