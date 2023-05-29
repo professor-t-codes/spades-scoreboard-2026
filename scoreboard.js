@@ -2,10 +2,10 @@
 
 // Start Values
 let teamNames = ["", 
-  "Reigning Champs",
-  "Good Cop, Bad Cop"
+  "Team 1",
+  "Team 2"
 ];
-let timeLimit = 20; // 30
+let timeLimit = 30; // 30
 let winScore = 500; // 500
 
 let scores = [0,0,0];
@@ -33,9 +33,6 @@ function startGame() {
   }
   resetGame();
 
-  // timeLimit = document.getElementById("timeLimit").value;
-  // winScore = document.getElementById("winScore").value;
-
   for (let i = 1; i <= 2; i++) {
     document.getElementById(`teamName_${i}`).textContent = teamNames[i];
     document.getElementById(`score_${i}`).textContent = scores[i];
@@ -43,42 +40,16 @@ function startGame() {
     document.getElementById(`bags_${i}`).textContent = bags[i];
     document.getElementById(`last_${i}`).textContent = lastHands[i];
     checkWheels(i);
-
-    // document.getElementById(`bonus_${team}`).classList.add("boxbonuson");
-    
-    // if (bids[i] < 10) {
-      //   document.getElementById(`bonus_${i}`).classList.remove("boxbonuson");
-      //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
-      // }
   }
-  // document.getElementById(`assign`).classList.add("hidden");
-  //   document.getElementById(`bonus_${i}`).classList.add("boxbonusoff");
 
   addHidden("form");
   addHidden("start");
   removeHidden("buttons");
   removeHidden("boxtimer");
   removeHidden("scoreboard");
-  // document.getElementsByClassName("buttons").classList.remove("hidden");
-  // document.getElementById(`start`).hidden = true;
-  // // document.getElementById(`countdown`).hidden = true;
-  // document.getElementById(`team1`).hidden = false;
-  // document.getElementById(`team2`).hidden = false;
+
   clockSetup(timeLimit);
 }
-
-// function startGame() {
-//   // document.getElementById(`team_1`).textContent = teamNames[1];
-//   // document.getElementById(`team_2`).textContent = teamNames[2];
-
-//   // timeLimit = document.getElementById("timeLimit").value;
-//   // winScore = document.getElementById("winScore").value;
-
-//   document.getElementById(`team_1`).innerHTML = teamNames[1];
-//   document.getElementById(`team_2`).innerHTML = teamNames[2];
-
-//   // document.getElementById("scoreboard").style.visibility = "visible";
-// }
 
 function addBid(team, points) {
   bids[team] += points;
@@ -86,7 +57,6 @@ function addBid(team, points) {
   // checkWheels(team);
 
   document.getElementById(`lockBid${team}`).disabled = false;
-  // document.getElementById(`bid_${team}`).innerHTML = bids[team];
   document.getElementById(`bid${team}`).value = bids[team];
 }
 
@@ -97,9 +67,6 @@ function addBook(team, points) {
   let other = getOther(team);
   books[other] = MAX_BOOKS - books[team];
   unlockScoreButtons();
-
-  // document.getElementById(`calcScore${team}`).disabled = false;
-  // document.getElementById(`calcScore${other}`).disabled = false;
 
   document.getElementById(`books_${team}`).value = books[team];
   document.getElementById(`books_${other}`).value = books[other];
@@ -163,12 +130,9 @@ function resetHand(team) {
   blinds[team] = false;
   wheels[team] = false;
 
-  // document.getElementById(`blind${team}`).checked = false;
-  // document.getElementById(`wheels${team}`).checked = false;
   checkWheels(team);
   document.getElementById(`bid_${team}`).innerHTML = 0;
   document.getElementById(`bid${team}`).value = 0;
-  // document.getElementById(`books_${team}`).innerHTML = "X";
 }
 
 function resetAllHands() {
@@ -187,11 +151,6 @@ function resetGame() {
 }
 
 function doubleBid(team) {
-  // blinds[team] = document.getElementById(`blind${team}`).checked;
-  // wheels[team] = document.getElementById(`wheels${team}`).checked;
-  // wheels[team] = document.getElementById(`bonus_${team}`).textContent == "WHEELS";
-
-  // if (blinds[team] || wheels[team])
   if (wheels[team])
     bids[team] *= 2;
 }
@@ -203,14 +162,10 @@ function lockBid(team) {
   document.getElementById(`bid_${team}`).innerHTML = bids[team];
   document.getElementById(`books_${team}`).value = bids[team];
 
-  // document.getElementById(`books${team}`).innerHTML = books[team];
-
   toggleButtons(team);
 }
 
 function checkWheels(team) {
-  // wheels[team] = bids[team] === 10 ? true : false;
-  // document.getElementById(`wheels${team}`).checked = wheels[team];
   if (bids[team] === 10) {
     document.getElementById(`bonus_${team}`).classList.add("boxbonuson");
     document.getElementById(`bonus_${team}`).classList.remove("boxbonusoff");
@@ -231,6 +186,7 @@ function checkMaxMinBid(team) {
     bids[team] = MAX_BID;
   } 
 }
+
 function checkMaxMinBooks(team) {
   if (books[team] < MIN_BOOKS) {
     books[team] = MIN_BOOKS;
@@ -243,8 +199,6 @@ function checkFinalScore(team) {
   let other = getOther(team);
   if (scores[team] > winScore || scores[other] > winScore) {
     endGame(team);
-  // } else if (scores[other] > winScore) {
-  //   endGame(team);
   }
 }
 
@@ -255,10 +209,8 @@ function toggleButtons(team) {
   document.getElementById(`bidPlus${team}`).disabled = !status;
   document.getElementById(`bidMinus${team}`).disabled = !status;
   document.getElementById(`lockBid${team}`).disabled = !status;
-  // document.getElementById(`blind${team}`).disabled = !status;
   document.getElementById(`bookPlus${team}`).disabled = status;
   document.getElementById(`bookMinus${team}`).disabled = status;
-  // document.getElementById(`calcScore${team}`).disabled = status;
 
   unlockScoreButtons();
 }
@@ -268,8 +220,6 @@ function removeHidden(id) {
   for (let i = 0; i < hiddenItems.length; i++) {
     hiddenItems[i].classList.remove("hidden");
   }
-  // var hiddenID = document.getElementById(id);
-  // hiddenID.classList.remove("hidden");
 }
 
 function addHidden(id) {
@@ -277,8 +227,6 @@ function addHidden(id) {
   for (let i = 0; i < hiddenItems.length; i++) {
     hiddenItems[i].classList.add("hidden");
   }
-  // var hiddenID = document.getElementById(id);
-  // hiddenID.classList.add("hidden");
 }
 
 function unlockScoreButtons() {
@@ -286,7 +234,6 @@ function unlockScoreButtons() {
   let locked2 = document.getElementById(`bidPlus2`).disabled;
   let books13 = (books[1] + books[2] == 13);
 
-  // if (books13) {
   if (locked1 && locked2 && books13) {
     document.getElementById(`calcScore1`).disabled = false;
     document.getElementById(`calcScore2`).disabled = false;
@@ -294,17 +241,11 @@ function unlockScoreButtons() {
 }
 
 function endGame(team) {
-  for (let i = 1; i <= 2; i++) {
-  }
   addHidden("buttons");
-  // removeHidden("start");
   addHidden("boxtimer");
-
-  // clockSetup(0);
 }
 
 function getOther(team) {
-  // return team === 1 ? 2 : 1;
   return 3 - team;
 }
 
