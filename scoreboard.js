@@ -20,6 +20,7 @@ const MIN_BID = 4;
 const MAX_BID = 10;
 const MIN_BOOKS = 0;
 const MAX_BOOKS = 13;
+let viz = true;
 
 // startGame();
 
@@ -243,6 +244,19 @@ function unlockScoreButtons() {
 function endGame(team) {
   addHidden("buttons");
   addHidden("boxtimer");
+}
+
+function showHideButtons() {
+  // var viz = document.getElementById(`bidPlus1`).visible;
+  if (viz) {
+    addHidden("buttons");
+    document.getElementById(`showHide`).innerHTML = "Show";
+    viz = false;
+  } else {
+    removeHidden("buttons");
+    document.getElementById(`showHide`).innerHTML = "Hide";
+    viz = true;
+  }
 }
 
 function getOther(team) {

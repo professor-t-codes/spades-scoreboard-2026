@@ -75,11 +75,11 @@ button:disabled {
     
 .qr-code {
   position: fixed;
-  bottom: 20px;
+  bottom: -350px;
   right: 20px;
   margin: 0px; 
   padding: 0px;
-  background-color:#999;
+  /* background-color:#999; */
 }
 
 .containerbasket .box {align-items: flex-start;}
@@ -130,9 +130,20 @@ button:disabled {
 .containerbasket .boxmoment {align-items:center;}
 
 /*---- body bkg --*/
-body {
+/* body {
   background-color: #111;
-  background-image: url("red_background.png");
+  /* background-image: url("red_background.png"); */
+  /* background-image: url("black_spades_background.png"); */
+/* }  */
+
+html { 
+  background: url(black_spades_background.png) 
+  /* no-repeat center center fixed;  */
+  no-repeat fixed; 
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
 }
 
 table {

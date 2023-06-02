@@ -8,8 +8,10 @@
 
 <body>
 
-  <img src="WSOS_Banner.jpg" width="100%">
-  <p></p>
+  <!-- <img src="WSOS_Banner.jpg" width="100%"> -->
+  <h1>&nbsp;</h1>
+  <h1>&nbsp;</h1>
+  <h1>&nbsp;</h1>
 
   <!-- Enter Teams -->
   <div class="start">
@@ -49,12 +51,14 @@
 
 <!-- Spacing -->
 <h1>&nbsp;</h1>
+<h1>&nbsp;</h1>
+<h1>&nbsp;</h1>
 <h2>&nbsp;</h2>
 <h2>&nbsp;</h2>
 
 <!-- Team 1 buttons -->
 <div class="containerbasket buttons hidden" id="buttons1">
-  <span style="font-size:medium;">Team 1: &nbsp;</span>
+  <span style="font-size:medium;">&nbsp;&nbsp;&nbsp;Team 1: &nbsp;</span>
   <span style="font-size: small;">Bid</span>
   <input type="text" size="2" id="bid1" value="0" disabled>
   <button id="bidPlus1" onclick="addBid(1,1)">+1</button>
@@ -66,12 +70,14 @@
   <button id="bookPlus1" onclick="addBook(1,1)" disabled>+1</button>
   <button id="bookMinus1" onclick="addBook(1,-1)" disabled>-1</button>
   <button id="calcScore1" onclick="calcScore(1)" disabled>Score</button>
+  <input type="text" size="4" id="adjust_1" value="0">
+  <button id="adjust1" onclick="adjust(1)">Adjust</button>
 </div>
 <!-- End Team 1 buttons -->
 
 <!-- Team 2 buttons -->
 <div class="containerbasket buttons hidden" id="buttons2">
-  <span style="font-size:medium;">Team 2: &nbsp;</span>
+  <span style="font-size:medium;">&nbsp;&nbsp;&nbsp;Team 2: &nbsp;</span>
   <span style="font-size: small;">Bid</span>
   <input type="text" size="2" id="bid2" value="0" disabled>
   <button id="bidPlus2" onclick="addBid(2,1)">+1</button>
@@ -83,11 +89,15 @@
   <button id="bookPlus2" onclick="addBook(2,1)" disabled>+1</button>
   <button id="bookMinus2" onclick="addBook(2,-1)" disabled>-1</button>
   <button id="calcScore2" onclick="calcScore(2)" disabled>Score</button>
+  <input type="text" size="4" id="adjust_2" value="0">
+  <button id="adjust2" onclick="adjust(2)">Adjust</button>
 </div>
 <!-- End Team 2 buttons -->
 
+<button id="showHide" onclick="showHideButtons()">Hide</button>
+
 <!-- QR Code -->
-<div class="qr-code container boxpoints">
+<div class="qr-code">
   <img src="qr_code.png" width="200" height="200" alt="QR Code">
 </div>
 <!-- End QR Code -->
