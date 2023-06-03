@@ -84,11 +84,10 @@ button:disabled {
     
 .qr-code {
   position: fixed;
-  bottom: -350px;
+  bottom: -300px;
   right: 20px;
   margin: 0px; 
   padding: 0px;
-  /* background-color:#999; */
 }
 
 .containerbasket .box {align-items: flex-start;}
