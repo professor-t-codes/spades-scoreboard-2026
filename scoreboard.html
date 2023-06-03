@@ -9,9 +9,8 @@
 <body>
 
   <!-- <img src="WSOS_Banner.jpg" width="100%"> -->
-  <h1>&nbsp;</h1>
-  <h1>&nbsp;</h1>
-  <h1>&nbsp;</h1>
+  <h1 id="title">2023 Roots Picnic Tournament</h1>
+  <!-- <h1>&nbsp;</h1> -->
 
   <!-- Enter Teams -->
   <div class="start">
@@ -19,15 +18,20 @@
     <input class='team-input' id='getTeam2' type='text' placeholder="Team 2">
     <button class="start" id="assign" onclick="startGame()">Start Game</button>
   </div>
-  <!-- Enter Teams -->
+  <!-- End Enter Teams -->
+
+
+<!-- Timer -->
+<!-- <div class="box boxtimer" id="timer" >
+  <span class="minutes"></span>
+  <span class="colon"> </span>
+  <span class="seconds"></span>
+</div> -->
+<!-- End Timer -->
+
 
 <!----- Scoreboard  ---->
 <div class="container containerbasket hidden scoreboard" id="scoreboard">
-  <div class="box boxtimer" id="timer" >
-    <span class="minutes"></span>
-    <span class="colon"> </span>
-    <span class="seconds"></span>
-  </div>
 
   <div class="box boxteams boxhometeam" id="teamName_1">Team1</div>
   <div class="box boxpoints boxhomepoints" id="score_1">338</div>
@@ -46,6 +50,12 @@
 
   <div class="box secondliners boxbonus boxhomebonus boxbonuson" id="bonus_1">XYZ</div>
   <div class="box secondliners boxbonus boxawaybonus boxbonusoff" id="bonus_2">ABC</div>
+
+  <div class="box boxtimer" id="timer" >
+    <span class="minutes"></span>
+    <span class="colon"> </span>
+    <span class="seconds"></span>
+  </div>
 </div>
 <!-- End Scoreboard -->
 

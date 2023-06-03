@@ -2,8 +2,10 @@
 
 // Start Values
 let teamNames = ["", 
-  "Team 1",
-  "Team 2"
+  // "Team 1",
+  // "Team 2"
+  "Reigning Champs",
+  "Queens From Queens"
 ];
 let timeLimit = 30; // 30
 let winScore = 500; // 500
@@ -20,7 +22,7 @@ const MIN_BID = 4;
 const MAX_BID = 10;
 const MIN_BOOKS = 0;
 const MAX_BOOKS = 13;
-let viz = true;
+let viz = true; // Scoring buttons
 
 // startGame();
 
@@ -92,7 +94,10 @@ function calcScore(team) {
     checkFinalScore(team);
     books[team] += 0;
     document.getElementById(`books_${team}`).value = books[team];
+    document.getElementById(`adjust_${team}`).value = scores[team];
+
   }
+  showHideButtons();
 }
 
 function addScore(team, multi=1) {
@@ -261,6 +266,14 @@ function showHideButtons() {
 
 function getOther(team) {
   return 3 - team;
+}
+
+function adjust(team) {
+  let adjusted = document.getElementById(`adjust_${team}`).value;
+  scores[team] = parseInt(adjusted);
+  document.getElementById(`score_${team}`).innerHTML = scores[team];
+  document.getElementById(`last_${team}`).innerHTML = "ADJ";
+  checkFinalScore();
 }
 
 // Clock functions
