@@ -46,7 +46,7 @@ function startGame() {
   }
 
   addHidden("form");
-  addHidden("start");
+  addHidden("team_setup");
   removeHidden("buttons");
   removeHidden("boxtimer");
   removeHidden("scoreboard");

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300&display=swap'); */
 
 /*----- Classi comuni ----*/
 :root {
@@ -8,6 +8,7 @@
 --textinverted: #eee;
 --bordercolors: #333;
 --bkgimage: url(https://res.cloudinary.com/simonemanini/image/upload/v1640540568/Flexystyles/darkside_bsnwbe.jpg);
+/* --bkgimage: darkside.jpeg; */
 --bkgdark: #eee;
 --bkgmedium: rgba(82,82,82,.5);
 --signalcolor: red;
@@ -54,11 +55,11 @@ em {font-style:normal;}
   visibility: hidden;
 }
 
-#title {
+#banner {
   text-align: right;
   font-family: 'Rajdhani', sans-serif;
   font-weight: bold;
-  font-size:6.0vw;
+  font-size: 6.0vw;
   padding-right: 50px;
 }
 
@@ -84,10 +85,15 @@ button:disabled {
     
 .qr-code {
   position: fixed;
-  bottom: -300px;
-  right: 20px;
+  bottom: -370px;
+  right: 50px;
   margin: 0px; 
   padding: 0px;
+}
+
+.team-setup .start {
+  display: flex;
+  justify-content: center;
 }
 
 .containerbasket .box {align-items: flex-start;}
