@@ -47,8 +47,8 @@ em {font-style:normal;}
   /* float:left; width:auto; */
   float:left; width:100%;
   grid-template: auto / repeat(3, auto) calc(var(--pointswidth) + .5em) 1em auto;
-  column-gap:0; font-size:6.5vw; 
-  /* column-gap:0; font-size:7.5vw;  */
+  /* column-gap:0; font-size:6.5vw;  */
+  column-gap:0; font-size:7.5vw; 
 }
 
 .hidden {
@@ -60,7 +60,8 @@ em {font-style:normal;}
   font-family: 'Rajdhani', sans-serif;
   font-weight: bold;
   font-size: 6.0vw;
-  padding-right: 50px;
+  padding-right: 80px;
+  margin-top: 10px;
 }
 
 button {
@@ -85,13 +86,30 @@ button:disabled {
     
 .qr-code {
   position: fixed;
-  bottom: -370px;
+  bottom: -270px;
   right: 50px;
   margin: 0px; 
   padding: 0px;
 }
 
-.team-setup .start {
+.roots {
+  position: fixed;
+  bottom: -250px;
+  left: 150px;
+  margin: 0px; 
+  padding: 0px;
+}
+
+#timer {
+  width: 25%;
+  display: flex;
+  margin: auto;
+  border-color: maroon;
+  background: #333;
+  left: 65%;
+}
+
+.team-setup {
   display: flex;
   justify-content: center;
 }

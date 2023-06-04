@@ -46,9 +46,12 @@ function startGame() {
   }
 
   addHidden("form");
-  addHidden("team_setup");
+  addHidden("start");
+  addHidden("team-setup");
   removeHidden("buttons");
-  removeHidden("boxtimer");
+  // removeHidden("boxtimer");
+  // addHidden("boxtimer");
+
   removeHidden("scoreboard");
 
   clockSetup(timeLimit);
