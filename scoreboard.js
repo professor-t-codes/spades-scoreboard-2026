@@ -2,10 +2,8 @@
 
 // Start Values
 let teamNames = ["", 
-  // "Team 1",
-  // "Team 2"
-  "Reigning Champs",
-  "Queens From Queens"
+  "Team 1",
+  "Team 2"
 ];
 let timeLimit = 30; // 30
 let winScore = 500; // 500
@@ -22,7 +20,8 @@ const MIN_BID = 4;
 const MAX_BID = 10;
 const MIN_BOOKS = 0;
 const MAX_BOOKS = 13;
-let viz = true; // Scoring buttons
+let vizButtons = true; // Scoring buttons
+let vizTimer = true; // Scoring buttons
 
 // startGame();
 
@@ -255,15 +254,26 @@ function endGame(team) {
 }
 
 function showHideButtons() {
-  // var viz = document.getElementById(`bidPlus1`).visible;
-  if (viz) {
+  if (vizButtons) {
     addHidden("buttons");
-    document.getElementById(`showHide`).innerHTML = "Show";
-    viz = false;
+    document.getElementById(`showHideButtons`).innerHTML = "Show Buttons";
+    vizButtons = false;
   } else {
     removeHidden("buttons");
-    document.getElementById(`showHide`).innerHTML = "Hide";
-    viz = true;
+    document.getElementById(`showHideButtons`).innerHTML = "Hide Buttons";
+    vizButtons = true;
+  }
+}
+
+function showHideTimer() {
+  if (vizTimer) {
+    addHidden("boxtimer");
+    document.getElementById(`showHideTimer`).innerHTML = "Show Timer";
+    vizTimer = false;
+  } else {
+    removeHidden("boxtimer");
+    document.getElementById(`showHideTimer`).innerHTML = "Hide Timer";
+    vizTimer = true;
   }
 }
 
