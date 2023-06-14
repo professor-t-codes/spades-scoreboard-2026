@@ -20,6 +20,8 @@ const MIN_BID = 4;
 const MAX_BID = 10;
 const MIN_BOOKS = 0;
 const MAX_BOOKS = 13;
+let vizButtons = true; // Scoring buttons
+let vizTimer = true; // Scoring buttons
 
 // startGame();
 
@@ -44,8 +46,11 @@ function startGame() {
 
   addHidden("form");
   addHidden("start");
+  addHidden("team-setup");
   removeHidden("buttons");
-  removeHidden("boxtimer");
+  // removeHidden("boxtimer");
+  // addHidden("boxtimer");
+
   removeHidden("scoreboard");
 
   clockSetup(timeLimit);
@@ -91,7 +96,10 @@ function calcScore(team) {
     checkFinalScore(team);
     books[team] += 0;
     document.getElementById(`books_${team}`).value = books[team];
+    document.getElementById(`adjust_${team}`).value = scores[team];
+
   }
+  showHideButtons();
 }
 
 function addScore(team, multi=1) {
@@ -245,8 +253,40 @@ function endGame(team) {
   addHidden("boxtimer");
 }
 
+function showHideButtons() {
+  if (vizButtons) {
+    addHidden("buttons");
+    document.getElementById(`showHideButtons`).innerHTML = "Show Buttons";
+    vizButtons = false;
+  } else {
+    removeHidden("buttons");
+    document.getElementById(`showHideButtons`).innerHTML = "Hide Buttons";
+    vizButtons = true;
+  }
+}
+
+function showHideTimer() {
+  if (vizTimer) {
+    addHidden("boxtimer");
+    document.getElementById(`showHideTimer`).innerHTML = "Show Timer";
+    vizTimer = false;
+  } else {
+    removeHidden("boxtimer");
+    document.getElementById(`showHideTimer`).innerHTML = "Hide Timer";
+    vizTimer = true;
+  }
+}
+
 function getOther(team) {
   return 3 - team;
+}
+
+function adjust(team) {
+  let adjusted = document.getElementById(`adjust_${team}`).value;
+  scores[team] = parseInt(adjusted);
+  document.getElementById(`score_${team}`).innerHTML = scores[team];
+  document.getElementById(`last_${team}`).innerHTML = "ADJ";
+  checkFinalScore();
 }
 
 // Clock functions
