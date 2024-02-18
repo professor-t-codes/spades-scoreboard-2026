@@ -2,8 +2,8 @@
 
 // Start Values
 let teamNames = ["", 
-  "Team 1",
-  "Team 2"
+  "1: VA Ballers",
+  "2: Team Bui"
 ];
 let timeLimit = 30; // 30
 let winScore = 500; // 500
