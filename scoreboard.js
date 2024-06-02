@@ -6,7 +6,7 @@ let teamNames = ["",
   "2: Team Bui"
 ];
 let timeLimit = 30; // 30
-let winScore = 500; // 500
+let winScore = 350; // 500
 
 let scores = [0,0,0];
 let bids = [0,0,0];
@@ -49,7 +49,7 @@ function startGame() {
   addHidden("team-setup");
   removeHidden("buttons");
   // removeHidden("boxtimer");
-  // addHidden("boxtimer");
+  addHidden("boxtimer");
 
   removeHidden("scoreboard");
 
