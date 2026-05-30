@@ -129,7 +129,7 @@ button:disabled {
 .bicycle {
   position: fixed;
   top: -440px;
-  left: 400px;
+  right: 20px;
   margin: 0px; 
   padding: 0px;
   pointer-events: none;
