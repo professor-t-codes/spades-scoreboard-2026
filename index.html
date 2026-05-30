@@ -107,8 +107,9 @@
     <h1>&nbsp;</h1>
     <h2>&nbsp;</h2>
 
+    <section class="controls">
     <!-- Team 1 buttons -->
-    <div class="containerbasket buttons hidden" id="buttons1">
+    <div class="buttons" id="buttons1">
       <span style="font-size: medium;">&nbsp;&nbsp;&nbsp;Team 1: &nbsp;</span>
       <span style="font-size: small;">Bid</span>
       <input type="text" size="2" id="bid1" value="0" disabled />
@@ -128,7 +129,7 @@
     <!-- End Team 1 buttons -->
 
     <!-- Team 2 buttons -->
-    <div class="containerbasket buttons hidden" id="buttons2">
+    <div class="buttons" id="buttons2">
       <span style="font-size: medium;">&nbsp;&nbsp;&nbsp;Team 2: &nbsp;</span>
       <span style="font-size: small;">Bid</span>
       <input type="text" size="2" id="bid2" value="0" disabled />
@@ -146,13 +147,10 @@
       <button id="adjust2" onclick="adjust(2)">Adjust</button>
     </div>
     <!-- End Team 2 buttons -->
+    </section>
 
     <div class="containerbasket showHide">
-      <button id="showHideButtons" onclick="showHideButtons()">
-        Hide Buttons
-      </button>
-      <span style="font-size: small;">&nbsp;</span>
-      <button id="showHideTimer" onclick="showHideTimer()">Hide Timer</button>
+      <button id="showHideTimer" onclick="showHideTimer()">Show Timer</button>
     </div>
 
     <!-- QR Code -->

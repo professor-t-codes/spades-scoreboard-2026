@@ -24,7 +24,7 @@
 
 html, body {margin:0; padding:0;color:#eee}
 em {font-style:normal;}
-.box, div {box-sizing: border-box; display:flex; align-items:center; height:100%;}
+.box, div {box-sizing: border-box; display:flex; align-items:center; height:100% }
 .container {
   position:relative; box-sizing: border-box; height:auto;
   float:left; clear:both; width:auto; display:grid;
@@ -32,6 +32,23 @@ em {font-style:normal;}
   color:var(--text); border-left:solid 2vw var(--bordercolors); 
   padding:.3vw; font-family: 'Rajdhani', sans-serif;
   transform:skew(var(--skew));
+}
+
+.scoreboard {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.controls {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(2);
+}
+
+.buttons {
+    white-space: nowrap;
 }
 
 .boxtimer {padding:var(--timerpadding); float:left; background:var(--bkgmedium);}
@@ -106,6 +123,7 @@ button:disabled {
   left: 750px;
   margin: 0px; 
   padding: 0px;
+  pointer-events: none;
 }
 
 .bicycle {
@@ -114,6 +132,7 @@ button:disabled {
   left: 400px;
   margin: 0px; 
   padding: 0px;
+  pointer-events: none;
   -webkit-filter: grayscale(1) invert(1);
     filter: grayscale(1) invert(1);
 }
@@ -125,11 +144,14 @@ button:disabled {
   border-color: maroon;
   background: #333;
   left: 65%;
+  position: absolute;
+  bottom: 10%;
 }
 
 .team-setup {
   display: flex;
   justify-content: center;
+  transform: scale(2);
 }
 
 .containerbasket .box {align-items: flex-start;}
