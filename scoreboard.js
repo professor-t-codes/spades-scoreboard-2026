@@ -25,9 +25,19 @@ let vizTimer = true; // Scoring buttons
 let doc = opener?.document ?? document;
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (doc !== document) {
+    document.documentElement.classList.add('popup');
+  }
+  const video = document.querySelector("video");
+  video.onclick = evt => {
+    evt.preventDefault();
+    evt.stopPropagation();
+    if (video.paused) video.play();
+    else video.pause();
+  };
   const children = [...document.body.children];
   for (const child of children) {
-    if (child.matches(".scoreboard, .boxtimer, .roots2024, .bicycle")) {
+    if (child.matches(".scoreboard, .boxtimer, .logos, .video")) {
       if (doc !== document) {
         child.remove();
       }
@@ -60,6 +70,8 @@ function startGame() {
     checkWheels(i);
   }
 
+  doc.querySelector(".video").remove();
+  
   addHidden("form", doc);
   addHidden("start", doc);
   addHidden("team-setup", doc);
