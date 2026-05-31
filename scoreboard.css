@@ -36,7 +36,7 @@ em {font-style:normal;}
 
 .scoreboard {
   position: absolute;
-  top: 50%;
+  top: 40%;
   transform: translateY(-50%);
 }
 
@@ -129,13 +129,6 @@ button:disabled {
     filter: grayscale(1) invert(1);
 }
 
-.video {
-  position: absolute;
-  top: 40%;
-  left: 0;
-  width: 100%;
-}
-
 #timer {
   width: 33%;
   display: flex;
@@ -144,7 +137,7 @@ button:disabled {
   background: #333;
   right: 10%;
   position: absolute;
-  bottom: 25%;
+  bottom: 42%;
 }
 
 .team-setup {
@@ -212,7 +205,7 @@ html {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-    width: 33%;
+    width: 36%;
 }
 
 html, body {
@@ -242,8 +235,15 @@ html.popup {
 .roots {
   left: 50%;
   transform: translateX(-50%);
-  top: 23%;
+  bottom: 25%;
   width: 75%;
+}
+
+.video {
+  position: absolute;
+  top: 22%;
+  left: 0;
+  width: 100%;
 }
 
 .bicycle {
@@ -255,7 +255,7 @@ html.popup {
 .trickster {
   left: 50%;
   transform: translateX(-50%);
-  bottom: 40px;
+  bottom: 80px;
   width: 50%;
 }
 
