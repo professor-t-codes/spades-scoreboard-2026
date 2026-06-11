@@ -22,6 +22,32 @@ const MIN_BOOKS = 0;
 const MAX_BOOKS = 13;
 let vizButtons = true; // Scoring buttons
 let vizTimer = true; // Scoring buttons
+let doc = opener?.document ?? document;
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (doc !== document) {
+    document.documentElement.classList.add('popup');
+  }
+  const video = document.querySelector("video");
+  video.onclick = evt => {
+    evt.preventDefault();
+    evt.stopPropagation();
+    if (video.paused) video.play();
+    else video.pause();
+  };
+  const children = [...document.body.children];
+  for (const child of children) {
+    if (child.matches(".scoreboard, .boxtimer, .logos, .video")) {
+      if (doc !== document) {
+        child.remove();
+      }
+    } else {
+      if (doc === document) {
+        child.remove();
+      }
+    }
+  }
+});
 
 // startGame();
 
@@ -36,22 +62,23 @@ function startGame() {
   resetGame();
 
   for (let i = 1; i <= 2; i++) {
-    document.getElementById(`teamName_${i}`).textContent = teamNames[i];
-    document.getElementById(`score_${i}`).textContent = scores[i];
-    document.getElementById(`bid_${i}`).textContent = bids[i];
-    document.getElementById(`bags_${i}`).textContent = bags[i];
-    document.getElementById(`last_${i}`).textContent = lastHands[i];
+    doc.getElementById(`teamName_${i}`).textContent = teamNames[i];
+    doc.getElementById(`score_${i}`).textContent = scores[i];
+    doc.getElementById(`bid_${i}`).textContent = bids[i];
+    doc.getElementById(`bags_${i}`).textContent = bags[i];
+    doc.getElementById(`last_${i}`).textContent = lastHands[i];
     checkWheels(i);
   }
 
-  addHidden("form");
-  addHidden("start");
-  addHidden("team-setup");
-  removeHidden("buttons");
+  doc.querySelector(".video").remove();
+  
+  addHidden("form", doc);
+  addHidden("start", doc);
+  addHidden("team-setup", doc);
   // removeHidden("boxtimer");
-  addHidden("boxtimer");
+  addHidden("boxtimer", doc);
 
-  removeHidden("scoreboard");
+  removeHidden("scoreboard", doc);
 
   clockSetup(timeLimit);
 }
@@ -99,7 +126,6 @@ function calcScore(team) {
     document.getElementById(`adjust_${team}`).value = scores[team];
 
   }
-  showHideButtons();
 }
 
 function addScore(team, multi=1) {
@@ -108,8 +134,8 @@ function addScore(team, multi=1) {
   scores[team] += score;
   lastHands[team] += score;
 
-  document.getElementById(`score_${team}`).innerHTML = scores[team];
-  document.getElementById(`last_${team}`).innerHTML = lastHands[team];
+  doc.getElementById(`score_${team}`).innerHTML = scores[team];
+  doc.getElementById(`last_${team}`).innerHTML = lastHands[team];
 }
 
 function addBags(team, points) {
@@ -119,9 +145,9 @@ function addBags(team, points) {
 
   calcBags(team);
 
-  document.getElementById(`score_${team}`).innerHTML = scores[team];
-  document.getElementById(`last_${team}`).innerHTML = lastHands[team];
-  document.getElementById(`bags_${team}`).innerHTML = bags[team];
+  doc.getElementById(`score_${team}`).innerHTML = scores[team];
+  doc.getElementById(`last_${team}`).innerHTML = lastHands[team];
+  doc.getElementById(`bags_${team}`).innerHTML = bags[team];
 }
 
 function calcBags(team) {
@@ -139,7 +165,7 @@ function resetHand(team) {
   wheels[team] = false;
 
   checkWheels(team);
-  document.getElementById(`bid_${team}`).innerHTML = 0;
+  doc.getElementById(`bid_${team}`).innerHTML = 0;
   document.getElementById(`bid${team}`).value = 0;
 }
 
@@ -167,7 +193,7 @@ function lockBid(team) {
   books[team] = bids[team];
   checkWheels(team);
 
-  document.getElementById(`bid_${team}`).innerHTML = bids[team];
+  doc.getElementById(`bid_${team}`).innerHTML = bids[team];
   document.getElementById(`books_${team}`).value = bids[team];
 
   toggleButtons(team);
@@ -175,14 +201,14 @@ function lockBid(team) {
 
 function checkWheels(team) {
   if (bids[team] === 10) {
-    document.getElementById(`bonus_${team}`).classList.add("boxbonuson");
-    document.getElementById(`bonus_${team}`).classList.remove("boxbonusoff");
-    document.getElementById(`bonus_${team}`).textContent = "WHEELS";
+    doc.getElementById(`bonus_${team}`).classList.add("boxbonuson");
+    doc.getElementById(`bonus_${team}`).classList.remove("boxbonusoff");
+    doc.getElementById(`bonus_${team}`).textContent = "WHEELS";
     wheels[team] = true;
   } else {
-    document.getElementById(`bonus_${team}`).classList.remove("boxbonuson");
-    document.getElementById(`bonus_${team}`).classList.add("boxbonusoff");
-    document.getElementById(`bonus_${team}`).textContent = "";
+    doc.getElementById(`bonus_${team}`).classList.remove("boxbonuson");
+    doc.getElementById(`bonus_${team}`).classList.add("boxbonusoff");
+    doc.getElementById(`bonus_${team}`).textContent = "";
     wheels[team] = false;
   }
 }
@@ -223,15 +249,15 @@ function toggleButtons(team) {
   unlockScoreButtons();
 }
 
-function removeHidden(id) {
-  var hiddenItems = document.getElementsByClassName(id);
+function removeHidden(id, d) {
+  var hiddenItems = d.getElementsByClassName(id);
   for (let i = 0; i < hiddenItems.length; i++) {
     hiddenItems[i].classList.remove("hidden");
   }
 }
 
-function addHidden(id) {
-  var hiddenItems = document.getElementsByClassName(id);
+function addHidden(id, d) {
+  var hiddenItems = d.getElementsByClassName(id);
   for (let i = 0; i < hiddenItems.length; i++) {
     hiddenItems[i].classList.add("hidden");
   }
@@ -249,29 +275,16 @@ function unlockScoreButtons() {
 }
 
 function endGame(team) {
-  addHidden("buttons");
-  addHidden("boxtimer");
-}
-
-function showHideButtons() {
-  if (vizButtons) {
-    addHidden("buttons");
-    document.getElementById(`showHideButtons`).innerHTML = "Show Buttons";
-    vizButtons = false;
-  } else {
-    removeHidden("buttons");
-    document.getElementById(`showHideButtons`).innerHTML = "Hide Buttons";
-    vizButtons = true;
-  }
+  addHidden("boxtimer", doc);
 }
 
 function showHideTimer() {
   if (vizTimer) {
-    addHidden("boxtimer");
+    addHidden("boxtimer", doc);
     document.getElementById(`showHideTimer`).innerHTML = "Show Timer";
     vizTimer = false;
   } else {
-    removeHidden("boxtimer");
+    removeHidden("boxtimer", doc);
     document.getElementById(`showHideTimer`).innerHTML = "Hide Timer";
     vizTimer = true;
   }
@@ -284,8 +297,8 @@ function getOther(team) {
 function adjust(team) {
   let adjusted = document.getElementById(`adjust_${team}`).value;
   scores[team] = parseInt(adjusted);
-  document.getElementById(`score_${team}`).innerHTML = scores[team];
-  document.getElementById(`last_${team}`).innerHTML = "ADJ";
+  doc.getElementById(`score_${team}`).innerHTML = scores[team];
+  doc.getElementById(`last_${team}`).innerHTML = "ADJ";
   checkFinalScore();
 }
 
@@ -304,7 +317,7 @@ function clockSetup(minutes=30) {
 }
 
 function initializeClock(id, endtime) {
-  const clock = document.getElementById(id);
+  const clock = doc.getElementById(id);
   const minutesSpan = clock.querySelector('.minutes');
   const colonSpan = clock.querySelector('.colon');
   const secondsSpan = clock.querySelector('.seconds');
@@ -322,4 +335,10 @@ function initializeClock(id, endtime) {
 
   updateClock();
   const timeinterval = setInterval(updateClock, 1000);
+}
+
+if (doc === document) {
+  document.onclick = () => {
+    window.open(location.href);
+  };
 }

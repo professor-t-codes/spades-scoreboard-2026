@@ -2,6 +2,7 @@
 <html>
   <head>
     <title>Roots Picnic 2026</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,15 +17,17 @@
     <!-- <img src="images/WSOS_Banner.jpg" width="100%"> -->
     <!-- <h1 id="banner">2024 Roots Picnic</h1> -->
     <h1 id="banner">&nbsp;</h1>
-    <div class="roots2024">
-      <img src="images/roots_picnic_2026.png" width="450" alt="Roots Picnic">
-    </div>
-    <div class="bicycle">
-      <img src="images/bicycle2.png" width="250" alt="Bicycle Logo">
-    </div>
+    <section class="logos">
+      <img class="wsos" src="images/wsos.png">
+      <img class="roots" src="images/roots_picnic_2026.png" width="450" alt="Roots Picnic">
+      <img class="bicycle" src="images/bicycle2.png" width="250" alt="Bicycle Logo">
+      <img class="trickster" src="images/trickster.png" alt="Trickster Cards">
+    </section>
     <!-- <svg>
       <image class="bicycle" width="300" src="images/Bicycle.svg" />
     </svg> -->
+
+    <video class="video" preload="auto" playsinline loop src="/images/wsos-carousel.mp4"></video>
 
     <!-- <h1>&nbsp;</h1> -->
 
@@ -107,8 +110,9 @@
     <h1>&nbsp;</h1>
     <h2>&nbsp;</h2>
 
+    <section class="controls">
     <!-- Team 1 buttons -->
-    <div class="containerbasket buttons hidden" id="buttons1">
+    <div class="buttons" id="buttons1">
       <span style="font-size: medium;">&nbsp;&nbsp;&nbsp;Team 1: &nbsp;</span>
       <span style="font-size: small;">Bid</span>
       <input type="text" size="2" id="bid1" value="0" disabled />
@@ -128,7 +132,7 @@
     <!-- End Team 1 buttons -->
 
     <!-- Team 2 buttons -->
-    <div class="containerbasket buttons hidden" id="buttons2">
+    <div class="buttons" id="buttons2">
       <span style="font-size: medium;">&nbsp;&nbsp;&nbsp;Team 2: &nbsp;</span>
       <span style="font-size: small;">Bid</span>
       <input type="text" size="2" id="bid2" value="0" disabled />
@@ -146,19 +150,10 @@
       <button id="adjust2" onclick="adjust(2)">Adjust</button>
     </div>
     <!-- End Team 2 buttons -->
+    </section>
 
-    <div class="containerbasket showHide">
-      <button id="showHideButtons" onclick="showHideButtons()">
-        Hide Buttons
-      </button>
-      <span style="font-size: small;">&nbsp;</span>
-      <button id="showHideTimer" onclick="showHideTimer()">Hide Timer</button>
-    </div>
-
-    <!-- QR Code -->
-    <div class="qr-code">
-      <!-- <img src="images/qr_words.png" width="200" height="228" alt="QR Code"> -->
-      <!-- <img src="images/qr_words.png" alt="QR Code"> -->
+    <section class="showHide">
+      <button id="showHideTimer" onclick="showHideTimer()">Show Timer</button>
     </div>
 
     <!-- <div class="roots">

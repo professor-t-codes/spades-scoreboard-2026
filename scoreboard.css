@@ -24,7 +24,7 @@
 
 html, body {margin:0; padding:0;color:#eee}
 em {font-style:normal;}
-.box, div {box-sizing: border-box; display:flex; align-items:center; height:100%;}
+.box, div {box-sizing: border-box; display:flex; align-items:center; height:100% }
 .container {
   position:relative; box-sizing: border-box; height:auto;
   float:left; clear:both; width:auto; display:grid;
@@ -32,6 +32,23 @@ em {font-style:normal;}
   color:var(--text); border-left:solid 2vw var(--bordercolors); 
   padding:.3vw; font-family: 'Rajdhani', sans-serif;
   transform:skew(var(--skew));
+}
+
+.scoreboard {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+}
+
+.controls {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(2);
+}
+
+.buttons {
+    white-space: nowrap;
 }
 
 .boxtimer {padding:var(--timerpadding); float:left; background:var(--bkgmedium);}
@@ -48,7 +65,7 @@ em {font-style:normal;}
   float:left; width:100%;
   grid-template: auto / repeat(3, auto) calc(var(--pointswidth) + .5em) 1em auto;
   /* column-gap:0; font-size:6.5vw;  */
-  column-gap:0; font-size:7.5vw; 
+  column-gap:0; font-size:5vh; 
 }
 
 .hidden {
@@ -92,44 +109,41 @@ button:disabled {
   padding: 0px;
 }
 
-.roots {
-  position: fixed;
-  bottom: -370px;
-  right: 750px;
-  margin: 0px; 
-  padding: 0px;
-}
-
 .roots2024 {
-  position: fixed;
-  top: -420px;
+  position: absolute;
+  top: 0;
   left: 750px;
   margin: 0px; 
   padding: 0px;
+  pointer-events: none;
 }
 
 .bicycle {
   position: fixed;
   top: -440px;
-  left: 400px;
+  right: 20px;
   margin: 0px; 
   padding: 0px;
+  pointer-events: none;
   -webkit-filter: grayscale(1) invert(1);
     filter: grayscale(1) invert(1);
 }
 
 #timer {
-  width: 25%;
+  width: 33%;
   display: flex;
   margin: auto;
   border-color: maroon;
   background: #333;
-  left: 65%;
+  right: 10%;
+  position: absolute;
+  bottom: 42%;
 }
 
 .team-setup {
   display: flex;
   justify-content: center;
+  transform: scale(2);
 }
 
 .containerbasket .box {align-items: flex-start;}
@@ -187,13 +201,69 @@ button:disabled {
 /* }  */
 
 html { 
-  background: url(images/black_spades_background.png) 
-  /* no-repeat center center fixed;  */
-  no-repeat fixed; 
-  -webkit-background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
+  background: url(images/spades.png);
+  background-position: center;
+  background-repeat: no-repeat;
   background-size: cover;
+    width: 36%;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+    position: relative;
+}
+
+body {
+  width: 100%;
+}
+
+html.popup {
+  width: 100%;
+}
+
+.logos img {
+  position: absolute;
+}
+
+.wsos {
+  left: 40px;
+  top: 40px;
+  width: 40%;
+}
+
+.roots {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 25%;
+  width: 75%;
+}
+
+.video {
+  position: absolute;
+  top: 22%;
+  left: 0;
+  width: 100%;
+}
+
+.bicycle {
+  right: 40px;
+  top: 40px;
+  width: 40%;
+}
+
+.trickster {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 80px;
+  width: 50%;
+}
+
+.showHide {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  transform: scale(2);
 }
 
 table {
